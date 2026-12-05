@@ -1,0 +1,226 @@
+# Release (PLAN.md §6, D-020, D-029): builds the installers for a version tag and drafts a
+# GitHub Release. The owner pushes the tag; agents never push.
+# - Tag the version in apps/desktop/package.json: `git tag v0.1.0 && git push origin v0.1.0`.
+# - Each OS builds its installer the way CI does, runs lint and the unit tests, and checks the
+#   packaged app itself: it starts on both, and on Windows it runs the whole pipeline. Then a
+#   draft pre-release (any 0.x version) gets the installers, SHA256SUMS.txt and the notes from
+#   scripts/release/notes.mjs. The owner installs both builds, then publishes the draft.
+# - Run it from the Actions tab on a branch for a dry run: the same builds and checks, with the
+#   installers kept as workflow artifacts and no release.
+# - Builds aren't signed yet (Q-022): ad-hoc signed on macOS, unsigned on Windows.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  VEROCLIP_FFMPEG_BUILD_DIR: ${{ github.workspace }}/.cache/ffmpeg-build
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag must match the app's version
+        id: version
+        run: |
+          version=$(node -p "require('./apps/desktop/package.json').version")
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME doesn't match apps/desktop/package.json ($version). Tag v$version, or change the version first."
+            exit 1
+          fi
+          prerelease=false
+          if [[ "$version" == 0.* || "$version" == *-* ]]; then prerelease=true; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+
+  # The same steps as ci.yml's job of the same name (D-030), sharing its cache.
+  ffmpeg-windows:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Cache the Windows ffmpeg build
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: apps/desktop/resources/bin/win32-x64
+          key: ffmpeg-win64-${{ hashFiles('scripts/ffmpeg/build-windows.sh') }}
+      - name: Build tools (MinGW-w64)
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 meson ninja-build nasm cmake pkg-config
+      - name: Build the LGPL ffmpeg for Windows
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: bash scripts/ffmpeg/build-windows.sh
+      - name: Check the binaries (read, not run)
+        run: node scripts/ffmpeg/verify-windows.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-win32-x64
+          path: apps/desktop/resources/bin/win32-x64
+          if-no-files-found: error
+
+  windows:
+    needs: [version, ffmpeg-windows]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ffmpeg-win32-x64
+          path: apps/desktop/resources/bin/win32-x64
+      - name: Check the Windows ffmpeg (run on Windows this time)
+        run: node scripts/ffmpeg/verify-windows.mjs
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Cache the speech models (Parakeet v3 int8 + Silero VAD, ~670 MB)
+        uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: speech-models-${{ hashFiles('apps/desktop/src/main/transcription/models.ts') }}
+      - name: Download the speech models (checksummed, resumable)
+        run: pnpm cli models download
+        env:
+          VEROCLIP_DATA_DIR: ${{ github.workspace }}/.cache/cli-data
+          VEROCLIP_MODELS_DIR: ${{ github.workspace }}/.cache/models
+      - name: Build the installer (unsigned, Q-022)
+        run: pnpm package --win --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: The packaged app starts and shows the library
+        run: node apps/desktop/scripts/check-packaged.mjs "apps/desktop/release/$VERSION/win-unpacked/VeroClip.exe" en .artifacts/release-check
+      - name: The packaged app runs the whole pipeline (import, transcribe, clips, faces, export)
+        run: node apps/desktop/scripts/check-packaged-pipeline.mjs "apps/desktop/release/$VERSION/win-unpacked/VeroClip.exe" "$GITHUB_WORKSPACE/.cache/models" .artifacts/release-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows
+          path: apps/desktop/release/${{ needs.version.outputs.version }}/VeroClip-${{ needs.version.outputs.version }}-win-x64-setup.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: windows-release-check
+          path: .artifacts/release-check
+          if-no-files-found: ignore
+
+  # The packaged pipeline check doesn't run here: on GitHub's macOS VMs, face analysis has only
+  # software decoding and has stalled CI before (see the progress file). The owner's install of
+  # the draft's DMG checks the Mac build end to end.
+  macos:
+    needs: version
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Cache the LGPL ffmpeg build
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/ffmpeg-build
+            apps/desktop/resources/bin/darwin-arm64
+          key: ffmpeg-mac-arm64-${{ hashFiles('scripts/ffmpeg/build-macos.sh') }}
+      - name: Build tools for ffmpeg
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: brew install meson ninja nasm pkgconf
+      - name: Build the LGPL ffmpeg (arm64)
+        run: bash scripts/ffmpeg/build-macos.sh arm64
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Build the DMG (ad-hoc signed, Q-022)
+        run: pnpm package --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: The packaged app starts and shows the library
+        run: node apps/desktop/scripts/check-packaged.mjs "apps/desktop/release/$VERSION/mac-arm64/VeroClip.app/Contents/MacOS/VeroClip" en .artifacts/release-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-macos
+          path: apps/desktop/release/${{ needs.version.outputs.version }}/VeroClip-${{ needs.version.outputs.version }}-mac-arm64.dmg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: macos-release-check
+          path: .artifacts/release-check
+          if-no-files-found: ignore
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [version, windows, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.version.outputs.version }}
+      PRERELEASE: ${{ needs.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: dist
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes
+        run: node scripts/release/notes.mjs "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" > notes.md
+      # A re-run updates the draft. A published release is never changed: ship a new version.
+      - name: Draft the release
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" != "true" ]]; then
+              echo "::error::$tag is already published. Bump the version for a new release."
+              exit 1
+            fi
+            gh release upload "$tag" dist/* --clobber
+            gh release edit "$tag" --notes-file notes.md
+          else
+            flags=(--draft --verify-tag --title "VeroClip $VERSION" --notes-file notes.md)
+            if [[ "$PRERELEASE" == "true" ]]; then flags+=(--prerelease); fi
+            gh release create "$tag" "${flags[@]}" dist/*
+          fi
+          echo "Draft: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases (review and publish it there)"

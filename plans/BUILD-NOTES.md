@@ -29,6 +29,7 @@ Practical knowledge for whoever builds VeroClip next, human or agent. Not part o
 | `packages/clip-finder` | Prompt, runner seam, post-processing, presets; `eval/` is the dev-only eval (D-018). |
 | `packages/captions` | Templates as data, ASS generator, bundled fonts (`fonts/ttf/`) and metrics. |
 | `packages/i18n` | EN and PT-BR strings (key parity test; no `:` in keys). |
+| `.github/workflows/`, `scripts/release/` | CI (`ci.yml`, on every push) and releases (`release.yml`: a `v*` tag builds and checks both installers and drafts a GitHub Release; `notes.mjs` writes its notes). |
 | `fixtures/` | Small synthetic test videos (`pnpm fixtures` regenerates them on macOS). |
 | `.artifacts/` | Git-ignored output for agents to look at: screenshots, renders, layout sheets, parity images. |
 | `local/` | Git-ignored real test videos (`podcast-a.webm`, `podcast-b.webm`, …) and `local/owner-checks/`. Nothing from here is ever committed or quoted in the repo (CLAUDE.md, "Public repository"). |

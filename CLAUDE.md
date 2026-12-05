@@ -121,5 +121,6 @@ pnpm workspaces · TypeScript strict · electron-vite · electron-builder · Rea
 - `pnpm eval`: the clip-quality eval (D-018); `pnpm cli eval-prep` prepares its transcripts
 - `pnpm fixtures`: regenerates the small test videos in `fixtures/` (macOS)
 - `pnpm package`: builds the installer (`--mac --arm64 --dir` for a quick local app); check a packaged build with `node apps/desktop/scripts/check-packaged.mjs` and `check-packaged-pipeline.mjs`
+- Releases: the owner pushes a tag matching `apps/desktop/package.json` (`v0.1.0`); `.github/workflows/release.yml` builds and checks both installers and drafts the GitHub Release, which the owner publishes. `node scripts/release/notes.mjs <tag> <repository URL>` prints its notes
 - `pnpm --filter @veroclip/desktop icons`: redraws the app icons in `apps/desktop/build/` from the logo; run it after changing the mark or the `--brand` token
 - Tools: `bash scripts/ffmpeg/build-macos.sh` and `bash scripts/ffmpeg/build-windows.sh` (a MinGW-w64 cross-build, on macOS, Linux or WSL; checked by `node scripts/ffmpeg/verify-windows.mjs`) fill `apps/desktop/resources/bin/` (git-ignored) with ffmpeg. For link import, `pnpm cli link-tools install` downloads the yt-dlp add-on

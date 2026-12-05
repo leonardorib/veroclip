@@ -18,7 +18,7 @@ Thumbs.db
 # Build output
 out/
 dist/
-release/
+apps/desktop/release/
 *.tsbuildinfo
 
 # Agent-visible artifacts (screenshots, renders, contact sheets, benchmarks)
