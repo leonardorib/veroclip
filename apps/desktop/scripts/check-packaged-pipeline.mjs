@@ -2,35 +2,33 @@
 // transcribe (sherpa-onnx in a utility process), find clips (offline sample runner),
 // analyze faces (hidden window: YuNet for Everyone clips), export a clip, and check the file.
 // Usage: node scripts/check-packaged-pipeline.mjs <VeroClip executable> <models dir> <out dir> [port]
-import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { launchPackaged } from './launch-packaged.mjs'
 
-const [exe, modelsDir, outDir, port = '9351'] = process.argv.slice(2)
+const [exe, modelsDir, out, port = '9351'] = process.argv.slice(2)
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
+// Absolute: the app's VEROCLIP_DATA_DIR must not depend on its working folder.
+const outDir = path.resolve(out)
 fs.mkdirSync(outDir, { recursive: true })
 const dataDir = fs.mkdtempSync(path.join(outDir, 'data-'))
 const exportDir = fs.mkdtempSync(path.join(outDir, 'exports-'))
-const child = spawn(exe, [`--remote-debugging-port=${port}`], {
+const t0 = Date.now()
+const log = (m) => console.log(`${((Date.now() - t0) / 1000).toFixed(1)}s ${m}`)
+const { browser, close } = await launchPackaged({
+  exe,
+  port,
   env: {
-    ...process.env,
     VEROCLIP_DATA_DIR: dataDir,
-    VEROCLIP_MODELS_DIR: modelsDir,
+    VEROCLIP_MODELS_DIR: path.resolve(modelsDir),
     VEROCLIP_TEST: '1',
     VEROCLIP_SAMPLE_AI: '1',
   },
-  stdio: 'ignore',
+  outDir,
+  name: 'packaged-pipeline',
 })
-const t0 = Date.now()
-const log = (m) => console.log(`${((Date.now() - t0) / 1000).toFixed(1)}s ${m}`)
-let browser
 try {
-  for (let i = 0; i < 60 && !browser; i++) {
-    browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => null)
-    if (!browser) await new Promise((r) => setTimeout(r, 300))
-  }
   const ctx = browser.contexts()[0]
   const page =
     ctx.pages().find((p) => p.url().includes('index.html')) ?? (await ctx.waitForEvent('page'))
@@ -86,6 +84,5 @@ try {
     `layout.json has ${Object.keys(layout.clips).length} clip layouts; faces analyzed by YuNet for ${clips.length} clips`,
   )
 } finally {
-  await browser?.close().catch(() => {})
-  child.kill()
+  await close()
 }

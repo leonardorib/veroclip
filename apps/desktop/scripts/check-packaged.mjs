@@ -1,29 +1,23 @@
-// Checks a PACKAGED build (fuses on, so Playwright's Electron launcher, which needs --inspect,
-// cannot drive it): starts the app with a CDP port, walks the first run, and checks the
-// library shows in the given language. Usage:
+// Checks a PACKAGED build (fuses on): starts the app with a DevTools port, walks the first
+// run, and checks the library shows in the given language. Usage:
 //   node scripts/check-packaged.mjs <path to VeroClip executable> <os-locale> <out-dir> [port]
-import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { chromium } from 'playwright'
+import { launchPackaged } from './launch-packaged.mjs'
 
-const [exe, locale, outDir, port = '9333'] = process.argv.slice(2)
+const [exe, locale, out, port = '9333'] = process.argv.slice(2)
+// Absolute: the app's VEROCLIP_DATA_DIR must not depend on its working folder.
+const outDir = path.resolve(out)
 fs.mkdirSync(outDir, { recursive: true })
 const dataDir = fs.mkdtempSync(path.join(outDir, `data-${locale}-`))
-const child = spawn(exe, [`--remote-debugging-port=${port}`], {
-  env: { ...process.env, VEROCLIP_DATA_DIR: dataDir, VEROCLIP_OS_LOCALE: locale },
-  stdio: 'ignore',
+const { browser, close } = await launchPackaged({
+  exe,
+  port,
+  env: { VEROCLIP_DATA_DIR: dataDir, VEROCLIP_OS_LOCALE: locale },
+  outDir,
+  name: `packaged-${locale}`,
 })
-let browser
 try {
-  for (let i = 0; i < 50; i++) {
-    try {
-      browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`)
-      break
-    } catch {
-      await new Promise((r) => setTimeout(r, 300))
-    }
-  }
   const page =
     browser.contexts()[0].pages()[0] ?? (await browser.contexts()[0].waitForEvent('page'))
   await page.waitForSelector('[data-testid="screen-first-run"]', { timeout: 15000 })
@@ -36,6 +30,5 @@ try {
   const info = await page.evaluate(() => window.veroclip.invoke('app:info'))
   console.log(JSON.stringify({ locale, heading, info }))
 } finally {
-  await browser?.close().catch(() => {})
-  child.kill()
+  await close()
 }
