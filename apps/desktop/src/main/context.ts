@@ -33,10 +33,13 @@ export function isTestRun(): boolean {
   return process.env.VEROCLIP_TEST === '1'
 }
 
-/** Must run before `app.whenReady()`: isolates Chromium's profile in tests. */
+/**
+ * Must run before `app.whenReady()`: isolates Chromium's profile in tests. Resolved like
+ * paths.ts resolves it: `app.setPath` throws on a relative path, and the app quit at start.
+ */
 export function preparePathsEarly(): void {
   const dir = process.env.VEROCLIP_DATA_DIR
-  if (dir) app.setPath('userData', `${dir}/chromium`)
+  if (dir) app.setPath('userData', path.join(path.resolve(dir), 'chromium'))
 }
 
 export async function createContext(options: { console: boolean }): Promise<MainContext> {
