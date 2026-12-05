@@ -24,6 +24,8 @@ VeroClip is a free, open-source desktop app for Windows and macOS. It turns podc
 
 The heavy video work runs on your computer, which is why VeroClip can be free and unlimited. The two AI steps, transcription and clip finding, use your own API keys and cost about 10 cents per hour of video with the setup we recommend. On a recent computer, you can also run them locally, for free.
 
+https://github.com/user-attachments/assets/f7da3809-55f9-41a5-8633-8e026d940ad6
+
 > **Status: early development (v0).** There are no releases yet. The app works end to end on the maintainer's machines, but expect rough edges, and build it from source to try it.
 
 ## Why VeroClip

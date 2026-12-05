@@ -24,6 +24,8 @@ O VeroClip é um app de desktop gratuito e de código aberto para Windows e macO
 
 O trabalho pesado com o vídeo roda no seu computador, e é por isso que o VeroClip pode ser gratuito e sem limites. As duas etapas de IA, a transcrição e a busca de cortes, usam as suas próprias chaves de API e custam cerca de 10 centavos de dólar por hora de vídeo com a configuração que recomendamos. Num computador recente, você também pode rodá-las localmente, de graça.
 
+https://github.com/user-attachments/assets/f7da3809-55f9-41a5-8633-8e026d940ad6
+
 > **Status: início do desenvolvimento (v0).** Ainda não há versões para baixar. O app funciona de ponta a ponta nas máquinas do mantenedor, mas ainda tem arestas. Para experimentar, compile a partir do código-fonte.
 
 ## Por que o VeroClip
