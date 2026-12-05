@@ -1,0 +1,302 @@
+{
+  "about": "License texts for THIRD_PARTY_NOTICES.txt that aren't in node_modules: what JASSUB compiles into its WebAssembly, packages published without their license file, and the models. Each text is pinned to the exact version or commit. After an upgrade, update the pins and run `node apps/desktop/scripts/fetch-notices.mjs`; test/main/notices.test.ts fails while a pin doesn't match the installed package. `archives` are the sources each release attaches (scripts/release/sources.mjs).",
+  "groups": [
+    {
+      "id": "jassub",
+      "title": "Compiled into the caption preview's WebAssembly (JASSUB 2.5.36, commit ed0edc71b5, built with Emscripten 6.0.12)",
+      "npm": {
+        "jassub": "2.5.36"
+      },
+      "archives": [
+        {
+          "name": "JASSUB",
+          "version": "2.5.36 (commit ed0edc71b5)",
+          "file": "source-jassub-2.5.36-ed0edc71b5.tar.gz",
+          "url": "https://github.com/ThaUnknown/jassub/archive/ed0edc71b5cef775f4b39d80a8f3f22ce5baad77.tar.gz",
+          "sha256": "633fb8d1d1e7ed72a691b4b2f42d5ceb5203cf6cb967767198d1543ce40a9cfb"
+        },
+        {
+          "name": "GNU FriBidi",
+          "version": "commit 68162babff (JASSUB's submodule)",
+          "file": "source-fribidi-68162babff.tar.gz",
+          "url": "https://github.com/fribidi/fribidi/archive/68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz",
+          "sha256": "fa34a057a414c85f7e1f3c0fd717bc93d74d370ed474ef2feca90868b4938f72"
+        }
+      ],
+      "items": [
+        {
+          "name": "libass",
+          "license": "ISC",
+          "source": "https://github.com/libass/libass/tree/fbe73bf18bd98e3ba14ce6d5e4bd1ba202a25ef4",
+          "texts": [
+            {
+              "file": "libass-COPYING.txt",
+              "url": "https://raw.githubusercontent.com/libass/libass/fbe73bf18bd98e3ba14ce6d5e4bd1ba202a25ef4/COPYING"
+            }
+          ]
+        },
+        {
+          "name": "GNU FriBidi",
+          "license": "LGPL-2.1-or-later",
+          "source": "https://github.com/fribidi/fribidi/tree/68162babff4f39c4e2dc164a5e825af93bda9983",
+          "texts": [
+            {
+              "file": "fribidi-COPYING.txt",
+              "url": "https://raw.githubusercontent.com/fribidi/fribidi/68162babff4f39c4e2dc164a5e825af93bda9983/COPYING"
+            }
+          ],
+          "note": "Its source at this commit, and JASSUB's at commit ed0edc71b5, whose build compiles it into the WebAssembly, are attached to each VeroClip release. The WebAssembly files are in resources/app.asar.unpacked/out/renderer/assets."
+        },
+        {
+          "name": "FreeType",
+          "license": "FTL",
+          "source": "https://gitlab.freedesktop.org/freetype/freetype/-/tree/0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+          "note": "Portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved.",
+          "texts": [
+            {
+              "file": "freetype-LICENSE.txt",
+              "url": "https://gitlab.freedesktop.org/freetype/freetype/-/raw/0a0221a1347e2f1e07c395263540026e9a0aa7c7/LICENSE.TXT"
+            },
+            {
+              "file": "freetype-FTL.txt",
+              "url": "https://gitlab.freedesktop.org/freetype/freetype/-/raw/0a0221a1347e2f1e07c395263540026e9a0aa7c7/docs/FTL.TXT"
+            }
+          ]
+        },
+        {
+          "name": "HarfBuzz",
+          "license": "MIT",
+          "source": "https://github.com/harfbuzz/harfbuzz/tree/30485ee8c3d43c553afb9d78b9924cb71c8d2f19",
+          "texts": [
+            {
+              "file": "harfbuzz-COPYING.txt",
+              "url": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/30485ee8c3d43c553afb9d78b9924cb71c8d2f19/COPYING"
+            }
+          ]
+        },
+        {
+          "name": "Brotli",
+          "license": "MIT",
+          "source": "https://github.com/google/brotli/tree/028fb5a23661f123017c060daa546b55cf4bde29",
+          "texts": [
+            {
+              "file": "brotli-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/google/brotli/028fb5a23661f123017c060daa546b55cf4bde29/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "Emscripten runtime",
+          "license": "MIT OR NCSA",
+          "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12",
+          "texts": [
+            {
+              "file": "emscripten-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "musl libc (in Emscripten)",
+          "license": "MIT",
+          "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12/system/lib/libc/musl",
+          "texts": [
+            {
+              "file": "musl-COPYRIGHT.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/system/lib/libc/musl/COPYRIGHT"
+            }
+          ]
+        },
+        {
+          "name": "libc++, libc++abi and compiler-rt (LLVM, in Emscripten)",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12/system/lib",
+          "texts": [
+            {
+              "file": "libcxx-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/system/lib/libcxx/LICENSE.TXT"
+            },
+            {
+              "file": "libcxxabi-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/system/lib/libcxxabi/LICENSE.TXT"
+            },
+            {
+              "file": "compiler-rt-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/system/lib/compiler-rt/LICENSE.TXT"
+            }
+          ]
+        },
+        {
+          "name": "mimalloc (in Emscripten; the SIMD build)",
+          "license": "MIT",
+          "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12/system/lib/mimalloc",
+          "texts": [
+            {
+              "file": "mimalloc-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.12/system/lib/mimalloc/LICENSE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runtimes",
+      "title": "Machine-learning runtimes published without their license texts",
+      "npm": {
+        "onnxruntime-web": "1.31.1",
+        "onnxruntime-common": "1.31.1",
+        "@mediapipe/tasks-vision": "1.2.2",
+        "sherpa-onnx-node": "2.0.1"
+      },
+      "items": [
+        {
+          "name": "ONNX Runtime (onnxruntime-web 1.31.1 in the face analysis; the native library in sherpa-onnx's transcription)",
+          "license": "MIT",
+          "for": ["onnxruntime-web", "onnxruntime-common"],
+          "source": "https://pypi.org/project/onnxruntime/1.31.1/",
+          "note": "The texts below come from Microsoft's onnxruntime 1.31.1 package on PyPI.",
+          "texts": [
+            {
+              "file": "onnxruntime-LICENSE.txt",
+              "wheel": "https://pypi.org/pypi/onnxruntime/1.31.1/json",
+              "member": "onnxruntime/LICENSE"
+            },
+            {
+              "file": "onnxruntime-ThirdPartyNotices.txt",
+              "wheel": "https://pypi.org/pypi/onnxruntime/1.31.1/json",
+              "member": "onnxruntime/ThirdPartyNotices.txt"
+            }
+          ]
+        },
+        {
+          "name": "MediaPipe Tasks Vision (the face landmarks' runtime)",
+          "license": "Apache-2.0",
+          "for": ["@mediapipe/tasks-vision"],
+          "source": "https://github.com/google-ai-edge/mediapipe/tree/v1.2.2",
+          "texts": [
+            {
+              "file": "mediapipe-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/v1.2.2/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "sherpa-onnx (speech recognition)",
+          "license": "Apache-2.0",
+          "for": [
+            "sherpa-onnx-node",
+            "sherpa-onnx-darwin-arm64",
+            "sherpa-onnx-darwin-x64",
+            "sherpa-onnx-win-x64"
+          ],
+          "source": "https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.1",
+          "texts": [
+            {
+              "file": "sherpa-onnx-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.1/LICENSE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm-without-license-files",
+      "title": "npm packages published without their license file (the texts from their repositories)",
+      "npm": {
+        "@ai-sdk/provider-utils": "5.0.76",
+        "drizzle-orm": "0.45.4",
+        "react-remove-scroll-bar": "2.3.8"
+      },
+      "items": [
+        {
+          "name": "@ai-sdk/provider-utils (Vercel AI SDK)",
+          "license": "Apache-2.0",
+          "for": ["@ai-sdk/provider-utils"],
+          "source": "https://github.com/vercel/ai/tree/@ai-sdk/provider-utils@5.0.76",
+          "texts": [
+            {
+              "file": "ai-sdk-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/vercel/ai/@ai-sdk/provider-utils@5.0.76/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "Drizzle ORM",
+          "license": "Apache-2.0",
+          "for": ["drizzle-orm"],
+          "source": "https://github.com/drizzle-team/drizzle-orm/tree/0.45.4",
+          "texts": [
+            {
+              "file": "drizzle-orm-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/drizzle-team/drizzle-orm/0.45.4/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "react-remove-scroll-bar",
+          "license": "MIT",
+          "for": ["react-remove-scroll-bar"],
+          "source": "https://github.com/theKashey/react-remove-scroll-bar",
+          "note": "The repository added this file after version 2.3.8 was published.",
+          "texts": [
+            {
+              "file": "react-remove-scroll-bar-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/7301c160fda44cb8cf2b9fdfde61efad35736196/LICENSE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "Models",
+      "npm": {},
+      "items": [
+        {
+          "name": "YuNet face detection model (OpenCV Model Zoo), in the installer",
+          "license": "MIT",
+          "source": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+          "texts": [
+            {
+              "file": "../resources/yunet/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "MediaPipe Face Landmarker model, in the installer",
+          "license": "Apache-2.0",
+          "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+          "texts": [
+            {
+              "file": "../resources/mediapipe/LICENSE"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA Parakeet TDT 0.6B v3, downloaded on first run",
+          "license": "CC-BY-4.0",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+          "note": "\"parakeet-tdt-0.6b-v3\" by NVIDIA, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). VeroClip downloads the int8 ONNX export made for sherpa-onnx by its authors (https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8), unchanged.",
+          "texts": [
+            {
+              "file": "cc-by-4.0-legalcode.txt",
+              "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+            }
+          ]
+        },
+        {
+          "name": "Silero VAD, downloaded on first run",
+          "license": "MIT",
+          "source": "https://github.com/snakers4/silero-vad",
+          "note": "VeroClip downloads the ONNX model as sherpa-onnx publishes it (https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models).",
+          "texts": [
+            {
+              "file": "silero-vad-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/snakers4/silero-vad/v6.3/LICENSE"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

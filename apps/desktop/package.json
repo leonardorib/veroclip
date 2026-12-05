@@ -14,7 +14,7 @@
     "cli": "electron-vite build --logLevel warn && electron . --cli",
     "e2e": "electron-vite build --logLevel warn && playwright test --project=e2e",
     "screenshots": "electron-vite build --logLevel warn && playwright test --project=screenshots",
-    "package": "electron-vite build && electron-builder --publish never",
+    "package": "electron-vite build && node scripts/notices.mjs && electron-builder --publish never",
     "icons": "electron scripts/make-icons.mjs",
     "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && tsc -p tsconfig.e2e.json && tsc -p src/analysis/tsconfig.json"
   },

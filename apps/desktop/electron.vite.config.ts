@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'electron-vite'
 import pkg from './package.json' with { type: 'json' }
+import { dropJassubDefaultFont, thirdPartyReport } from './scripts/vite-plugins'
 
 // Embedded in every build (v0.md §3): the version (SemVer, D-029) and the release date.
 const buildDefines = {
@@ -18,6 +19,7 @@ export default defineConfig({
   main: {
     define: buildDefines,
     resolve: { alias: { '@shared': shared } },
+    plugins: [thirdPartyReport('main')],
     build: {
       // Bundle every JS dependency (including the workspace packages, which ship TS
       // source) so the packaged app needs no node_modules except native modules.
@@ -37,6 +39,7 @@ export default defineConfig({
   },
   preload: {
     resolve: { alias: { '@shared': shared } },
+    plugins: [thirdPartyReport('preload')],
     build: {
       externalizeDeps: false,
       rollupOptions: {
@@ -64,8 +67,8 @@ export default defineConfig({
     },
     // JASSUB's worker dynamically imports libass's Emscripten glue, so it must be an ES
     // module worker.
-    worker: { format: 'es' },
-    plugins: [react(), tailwindcss()],
+    worker: { format: 'es', plugins: () => [dropJassubDefaultFont(), thirdPartyReport('worker')] },
+    plugins: [react(), tailwindcss(), dropJassubDefaultFont(), thirdPartyReport('renderer')],
     build: {
       rollupOptions: {
         input: {

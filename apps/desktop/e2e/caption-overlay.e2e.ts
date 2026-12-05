@@ -66,10 +66,12 @@ test('the caption overlay draws captions with the bundled fonts', async () => {
   }
 })
 
-test('the GPL-3.0 rvfc-polyfill that JASSUB imports is not bundled', () => {
+test('the GPL-3.0 rvfc-polyfill and the unused fallback font from JASSUB are not bundled', () => {
   const assets = path.join(APP_DIR, 'out', 'renderer', 'assets')
   const scripts = fs.readdirSync(assets).filter((f) => f.endsWith('.js'))
   expect(scripts.some((f) => f.startsWith('dev-captions-'))).toBe(true)
+  // JASSUB's unused fallback font isn't emitted either (scripts/vite-plugins.ts).
+  expect(fs.readdirSync(assets).some((f) => f.startsWith('default-'))).toBe(false)
   for (const f of scripts) {
     expect(fs.readFileSync(path.join(assets, f), 'utf8'), f).not.toContain('_rvfcpolyfillmap')
   }

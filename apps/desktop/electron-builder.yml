@@ -9,6 +9,9 @@ files:
   - out/**
   - package.json
   - "!**/*.map"
+  # Build reports (scripts/vite-plugins.ts) and the notices, which ship as a resource instead.
+  - "!out/*/third-party.json"
+  - "!out/notices/**"
 asar: true
 asarUnpack:
   - "**/*.node"
@@ -17,6 +20,12 @@ asarUnpack:
   # replace it, as the LGPL allows. The veroclip-app:// handler reads it transparently.
   - "out/renderer/assets/jassub-*.wasm"
 extraResources:
+  # Every third-party license text, written by scripts/notices.mjs (`pnpm package` runs it);
+  # Settings → About and licenses opens it.
+  - from: out/notices
+    to: .
+    filter:
+      - THIRD_PARTY_NOTICES.txt
   # ffmpeg and ffprobe (D-012). yt-dlp and Deno are a separate add-on, downloaded on demand
   # (D-028): never package copies an older checkout's script left in resources/bin.
   - from: resources/bin/${platform}-${arch}
