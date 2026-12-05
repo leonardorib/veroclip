@@ -2,11 +2,17 @@
 # - Every push: the Windows ffmpeg (cross-compiled on Linux, D-030), then on Windows: lint, unit
 #   tests, the ffmpeg checks run for real, the Electron tests and the unsigned installer.
 # - macOS: on demand and once a day (agents already test macOS locally).
+# - A push or pull request that only changes Markdown files doesn't run CI: no test, lint
+#   check or build reads them.
 name: CI
 
 on:
   push:
+    paths-ignore:
+      - "**.md"
   pull_request:
+    paths-ignore:
+      - "**.md"
   workflow_dispatch:
     inputs:
       macos:
