@@ -3,8 +3,9 @@
 # - Tag the version in apps/desktop/package.json: `git tag v0.1.0 && git push origin v0.1.0`.
 # - Each OS builds its installer the way CI does, runs lint and the unit tests, and checks the
 #   packaged app itself: it starts on both, and on Windows it runs the whole pipeline. Then a
-#   draft pre-release (any 0.x version) gets the installers, SHA256SUMS.txt and the notes from
-#   scripts/release/notes.mjs. The owner installs both builds, then publishes the draft.
+#   draft pre-release (any 0.x version) gets the installers, the exact third-party sources
+#   (scripts/release/sources.mjs), SHA256SUMS.txt and the notes from scripts/release/notes.mjs.
+#   The owner installs both builds, then publishes the draft.
 # - Run it from the Actions tab on a branch for a dry run: the same builds and checks, with the
 #   installers kept as workflow artifacts and no release.
 # - Builds aren't signed yet (Q-022): ad-hoc signed on macOS, unsigned on Windows.
@@ -197,11 +198,16 @@ jobs:
       PRERELEASE: ${{ needs.version.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
           pattern: installer-*
           merge-multiple: true
           path: dist
+      - name: The exact third-party sources (FFmpeg's, JASSUB's), checked against their pins
+        run: node scripts/release/sources.mjs dist
       - name: Checksums
         working-directory: dist
         run: sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt

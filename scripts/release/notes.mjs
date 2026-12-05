@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // The notes of a GitHub Release (PLAN.md §6), in English and Portuguese: what to download, how
-// to get past the warnings that unsigned builds raise (Q-022), and the exact sources of the
-// bundled FFmpeg and the libraries built into it (D-012), read from the URLs that
-// scripts/ffmpeg/build-macos.sh and build-windows.sh pin.
+// to get past the warnings that unsigned builds raise (Q-022), and the exact third-party
+// sources attached to the release (sources.mjs downloads them): the bundled FFmpeg and the
+// libraries built into it (D-012), as scripts/ffmpeg/build-macos.sh and build-windows.sh pin
+// them, and JASSUB with the FriBidi in its WebAssembly (apps/desktop/notices/sources.json).
 //
 //   node scripts/release/notes.mjs <tag> <repository URL>   (prints Markdown)
 //
@@ -12,47 +13,9 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { pinnedSources, releaseArchives } from './pins.mjs'
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-
-/** How each pinned source's variable prefix is shown. Unknown prefixes show in lower case. */
-const NAMES = {
-  FFMPEG: 'FFmpeg',
-  FREETYPE: 'FreeType',
-  FRIBIDI: 'GNU FriBidi',
-  HARFBUZZ: 'HarfBuzz',
-  LIBASS: 'libass',
-  DAV1D: 'dav1d',
-  ZLIB: 'zlib',
-  NVCODEC: 'NVIDIA codec headers',
-  AMF: 'AMD AMF headers',
-  LIBVPL: 'Intel oneVPL dispatcher (libvpl)',
-}
-
-/**
- * The source archives a build script pins: each `<NAME>_URL` that has a `<NAME>_SHA256`, with
- * `${VAR}` expanded from the script's own assignments. License texts (`*_LICENSE_URL`) aren't
- * sources, so they're left out.
- */
-export function pinnedSources(script) {
-  const vars = {}
-  for (const m of script.matchAll(/^([A-Z][A-Z0-9_]*)=("?)([^"\n]*)\2[ \t]*$/gm)) {
-    vars[m[1]] = m[3]
-  }
-  const expand = (s) => s.replace(/\$\{([A-Z][A-Z0-9_]*)\}/g, (_, name) => vars[name] ?? '')
-  return Object.keys(vars)
-    .filter((k) => k.endsWith('_URL') && !k.includes('LICENSE') && vars[`${k.slice(0, -4)}_SHA256`])
-    .map((k) => {
-      const key = k.slice(0, -4)
-      return {
-        key,
-        name: NAMES[key] ?? key.toLowerCase(),
-        version: expand(vars[`${key}_VERSION`] ?? ''),
-        url: expand(vars[k]),
-        sha256: vars[`${key}_SHA256`],
-      }
-    })
-}
 
 /** The installers a release ships, as electron-builder.yml's `artifactName`s produce them. */
 export function installerNames(version) {
@@ -62,10 +25,14 @@ export function installerNames(version) {
   }
 }
 
-/** One line per source; a library both builds share at the same URL is listed once. */
-function sourceLines(mac, win) {
+/**
+ * One line per FFmpeg-build source, with its attached file and where it came from; a library
+ * both builds share at the same URL is listed once.
+ */
+function sourceLines(mac, win, archives) {
+  const fileOf = new Map(archives.map((a) => [a.url, a.file]))
   const line = (s, label) =>
-    `- ${s.name}${s.version ? ` ${s.version}` : ''}${label ? ` (${label})` : ''}: ${s.url}`
+    `- ${s.name}${s.version ? ` ${s.version}` : ''}${label ? ` (${label})` : ''}: \`${fileOf.get(s.url)}\` (${s.url})`
   const lines = []
   const winByKey = new Map(win.map((s) => [s.key, s]))
   for (const m of mac) {
@@ -79,9 +46,13 @@ function sourceLines(mac, win) {
   return lines
 }
 
-/** The release notes, in Markdown. */
-export function releaseNotes({ version, tag, repoUrl, mac, win }) {
+/**
+ * The release notes, in Markdown. `extra`: the other attached sources (notices/sources.json
+ * `archives`), each `{ name, version, file, url, sha256 }`.
+ */
+export function releaseNotes({ version, tag, repoUrl, mac, win, extra }) {
   const files = installerNames(version)
+  const archives = releaseArchives({ mac, win, extra })
   const issues = `${repoUrl}/issues`
   return `**VeroClip ${version} is a preview.** It works from start to finish, but it's early, so expect rough edges. Please report problems in the [issues](${issues}).
 
@@ -123,11 +94,17 @@ Na primeira vez, o VeroClip baixa os modelos de fala (cerca de 670 MB). O códig
 
 VeroClip is free software under the AGPL-3.0: [the source of this version](${repoUrl}/tree/${tag}).
 
-VeroClip runs FFmpeg as a separate program, built under the LGPL from these exact sources by [build-macos.sh](${repoUrl}/blob/${tag}/scripts/ffmpeg/build-macos.sh) and [build-windows.sh](${repoUrl}/blob/${tag}/scripts/ffmpeg/build-windows.sh):
+The third-party sources below are attached to this release, exactly as VeroClip's builds use them.
 
-${sourceLines(mac, win).join('\n')}
+VeroClip runs FFmpeg as a separate program, built under the LGPL by [build-macos.sh](${repoUrl}/blob/${tag}/scripts/ffmpeg/build-macos.sh) and [build-windows.sh](${repoUrl}/blob/${tag}/scripts/ffmpeg/build-windows.sh) from:
 
-Every bundled component and its license is listed in the app under **Settings → About and licenses**.
+${sourceLines(mac, win, archives).join('\n')}
+
+The caption preview runs JASSUB, a WebAssembly build of libass that includes GNU FriBidi (LGPL-2.1-or-later):
+
+${extra.map((a) => `- ${a.name} ${a.version}: \`${a.file}\` (${a.url})`).join('\n')}
+
+Every bundled component's license text is in \`THIRD_PARTY_NOTICES.txt\`, installed next to the app: in VeroClip, open **Settings → About and licenses → Open all license texts**.
 `
 }
 
@@ -143,6 +120,9 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
     process.exit(1)
   }
   const read = (file) => pinnedSources(readFileSync(join(repoRoot, 'scripts', 'ffmpeg', file), 'utf8'))
+  const notices = JSON.parse(
+    readFileSync(join(repoRoot, 'apps', 'desktop', 'notices', 'sources.json'), 'utf8'),
+  )
   process.stdout.write(
     releaseNotes({
       version: pkg.version,
@@ -150,6 +130,7 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
       repoUrl: repoUrl.replace(/\/+$/, ''),
       mac: read('build-macos.sh'),
       win: read('build-windows.sh'),
+      extra: notices.groups.flatMap((g) => g.archives ?? []),
     }),
   )
 }
