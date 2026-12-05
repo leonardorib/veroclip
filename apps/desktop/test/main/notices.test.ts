@@ -52,15 +52,23 @@ beforeAll(async () => {
   ;({ noticesText, licenseFiles, loadGroups } = await import(script))
 })
 
-/** The installed version of a package, found the way pnpm lays it out. */
+/**
+ * The installed version of a package, from its package.json in pnpm's store. The folder
+ * name can't be trusted for it: on Windows pnpm shortens long ones to a hash
+ * (`react-remove-scroll-bar@2.3_<hash>`).
+ */
 function installedVersion(name: string): string | undefined {
   const store = path.join(appDir, '..', '..', 'node_modules', '.pnpm')
   const prefix = `${name.replace('/', '+')}@`
-  const versions = fs
-    .readdirSync(store)
-    .filter((e) => e.startsWith(prefix))
-    .map((e) => e.slice(prefix.length).split('_')[0])
-  return versions.length === 1 ? versions[0] : versions.join(' and ')
+  const versions = new Set(
+    fs
+      .readdirSync(store)
+      .filter((e) => e.startsWith(prefix))
+      .map((e) => path.join(store, e, 'node_modules', name, 'package.json'))
+      .filter((file) => fs.existsSync(file))
+      .map((file) => JSON.parse(fs.readFileSync(file, 'utf8')).version as string),
+  )
+  return versions.size === 1 ? [...versions][0] : [...versions].join(' and ')
 }
 
 describe('notices/sources.json', () => {
