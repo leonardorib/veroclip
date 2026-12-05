@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/price-free-2ea44f" alt="Price: free">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0">
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-555" alt="Platforms: Windows and macOS">
-  <img src="https://img.shields.io/badge/status-early%20development-orange" alt="Status: early development">
+  <img src="https://img.shields.io/badge/status-preview-orange" alt="Status: preview">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ The heavy video work runs on your computer, which is why VeroClip can be free an
 
 https://github.com/user-attachments/assets/f7da3809-55f9-41a5-8633-8e026d940ad6
 
-> **Status: early development (v0).** There are no releases yet. The app works end to end on the maintainer's machines, but expect rough edges, and build it from source to try it.
+> **Status: preview (0.1).** The app works from start to finish, but it's early, so expect rough edges. Download it from the [latest release](../../releases/latest) ([how to install](#install)), and please report problems in the [issues](../../issues).
 
 ## Why VeroClip
 
@@ -102,6 +102,24 @@ Link import uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [Deno](https://d
 
 Only import videos you have the rights to use: your own content, or content whose owner allows it. Some sites' terms don't allow downloading. The app asks you to confirm this before your first link import.
 
+## Install
+
+Download the installer for your system from the [latest release](../../releases/latest):
+
+| System | File |
+|---|---|
+| macOS on Apple Silicon (M1 or newer) | `VeroClip-<version>-mac-arm64.dmg` |
+| Windows 10 or 11, 64-bit | `VeroClip-<version>-win-x64-setup.exe` |
+
+There's no build for Intel Macs yet.
+
+The builds aren't signed yet, so your system warns you the first time you open VeroClip:
+
+- **macOS:** open the DMG, drag VeroClip into Applications and open it. When macOS says it can't verify the app, close the message. Then open **System Settings → Privacy & Security**, scroll down to the message about VeroClip, click **Open Anyway** and confirm.
+- **Windows:** run the installer. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
+
+The first time it runs, VeroClip downloads its speech models (about 670 MB). Each release lists the SHA-256 checksum of every file in `SHA256SUMS.txt`.
+
 ## Building from source
 
 You need Node.js 24 or newer and pnpm 11.
@@ -157,4 +175,4 @@ Copyright © 2026 the VeroClip contributors.
 
 VeroClip is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
 
-VeroClip bundles third-party software under its own licenses, listed in the app under Settings → About and licenses. In particular, it runs [FFmpeg](https://ffmpeg.org) as a separate program, built without GPL or non-free parts and licensed under the LGPL.
+VeroClip bundles third-party software under its own licenses, listed in the app under Settings → About and licenses, where "Open all license texts" shows every license in full. Each release attaches the exact sources of the third-party code it was built from. In particular, it runs [FFmpeg](https://ffmpeg.org) as a separate program, built without GPL or non-free parts and licensed under the LGPL.
