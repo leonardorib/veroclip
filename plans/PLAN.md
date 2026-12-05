@@ -285,7 +285,7 @@ The automatic crop is the default; the user can correct any segment. The editor'
 
 ## 6. Distribution
 
-VeroClip is free and open source (D-027). Its code is licensed under the AGPL-3.0-or-later; bundled components keep their own licenses, and the app lists them on its About and Licenses screen. The source lives in the public GitHub repository, and installers are published on GitHub Releases.
+VeroClip is free and open source (D-027). Its code is licensed under the AGPL-3.0-or-later; bundled components keep their own licenses, and the app lists them on its About and Licenses screen, which also opens every license text (`THIRD_PARTY_NOTICES.txt`, installed next to the app and written at packaging time from what the bundles contain). The source lives in the public GitHub repository, and installers are published on GitHub Releases.
 
 - **Auto-updates** via electron-updater's GitHub provider (D-020).
 - **Signing (open: Q-022):**
@@ -293,7 +293,7 @@ VeroClip is free and open source (D-027). Its code is licensed under the AGPL-3.
   - **Windows:** a code-signing certificate. SmartScreen reputation builds per file hash over time ([Microsoft code-signing options](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)).
   - Until builds are signed, the README and the release notes show how to get past the warnings: "More info → Run anyway" on Windows, and System Settings → Privacy & Security → "Open Anyway" on macOS (since macOS 15, right-click → Open no longer gets past it).
 - **Sign every bundled executable and native module** (ffmpeg.exe and the sherpa-onnx libraries), not just the app. Unsigned helpers are the main cause of antivirus false positives. If Defender flags a build, submit it through Microsoft's file submission portal.
-- **Releases carry their sources:** each release links the exact commit, and the ffmpeg source and build script (D-012).
+- **Releases carry their sources:** each release links the exact commit and the ffmpeg build scripts, and attaches the exact third-party sources: ffmpeg and the libraries built into it (D-012), and JASSUB with the FriBidi compiled into its WebAssembly.
 
 ### Releases and updates (D-020, D-029)
 
@@ -308,7 +308,7 @@ VeroClip is free and open source (D-027). Its code is licensed under the AGPL-3.
 - **Pulling a bad release:** the update feed is the kill switch. Point it back to the previous version to stop new installs, then ship a fixed, higher version (roll forward). Never push downgrades. Old installers stay downloadable.
 - **Pipeline (GitHub Actions):**
   - **On a release tag:** build on Windows and macOS, sign and notarize, run the smoke tests on both, and publish the installers and feed files as a pre-release.
-    - **Built** in `.github/workflows/release.yml` (2026-12-05), for now without signing (Q-022) or feed files (no auto-update yet). It drafts the pre-release with the installers and their checksums, and the owner publishes it after installing both builds. `scripts/release/notes.mjs` writes the notes, with the exact ffmpeg sources read from the build scripts.
+    - **Built** in `.github/workflows/release.yml` (2026-12-05), for now without signing (Q-022) or feed files (no auto-update yet). It drafts the pre-release with the installers, the exact third-party sources (`scripts/release/sources.mjs`, each checked against its pinned SHA-256) and their checksums, and the owner publishes it after installing both builds. `scripts/release/notes.mjs` writes the notes, naming each attached source.
   - **Promotion to stable** is a separate manual workflow.
   - **yt-dlp watcher:** a daily scheduled job checks yt-dlp's releases. When there's a new one, it opens a pull request that bumps the add-on's pinned version and runs a short YouTube import test (D-015, D-028). Users don't have to wait for it: the add-on can update itself.
 - **Update behavior in the app:**

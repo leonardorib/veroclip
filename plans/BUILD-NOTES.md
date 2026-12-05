@@ -29,7 +29,8 @@ Practical knowledge for whoever builds VeroClip next, human or agent. Not part o
 | `packages/clip-finder` | Prompt, runner seam, post-processing, presets; `eval/` is the dev-only eval (D-018). |
 | `packages/captions` | Templates as data, ASS generator, bundled fonts (`fonts/ttf/`) and metrics. |
 | `packages/i18n` | EN and PT-BR strings (key parity test; no `:` in keys). |
-| `.github/workflows/`, `scripts/release/` | CI (`ci.yml`, on every push) and releases (`release.yml`: a `v*` tag builds and checks both installers and drafts a GitHub Release; `notes.mjs` writes its notes). |
+| `.github/workflows/`, `scripts/release/` | CI (`ci.yml`, on every push) and releases (`release.yml`: a `v*` tag builds and checks both installers and drafts a GitHub Release; `notes.mjs` writes its notes, `sources.mjs` downloads the third-party sources it attaches, `pins.mjs` lists them). |
+| `apps/desktop/notices/`, `apps/desktop/scripts/notices.mjs` | `THIRD_PARTY_NOTICES.txt`, which `pnpm package` writes into `out/notices/` and the installer ships next to the app. It lists the npm packages each bundle actually contains (`scripts/vite-plugins.ts` writes `out/*/third-party.json`) with their license files, plus the texts `notices/sources.json` pins (what JASSUB compiles into its WebAssembly, runtimes published without license files, the models). After upgrading a pinned package, update its pin and run `node apps/desktop/scripts/fetch-notices.mjs`; `test/main/notices.test.ts` fails until then. |
 | `fixtures/` | Small synthetic test videos (`pnpm fixtures` regenerates them on macOS). |
 | `.artifacts/` | Git-ignored output for agents to look at: screenshots, renders, layout sheets, parity images. |
 | `local/` | Git-ignored real test videos (`podcast-a.webm`, `podcast-b.webm`, …) and `local/owner-checks/`. Nothing from here is ever committed or quoted in the repo (CLAUDE.md, "Public repository"). |

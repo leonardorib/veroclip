@@ -82,7 +82,9 @@ JASSUB's npm package contains only its own MIT `LICENSE`; its build's notices fi
 | Liberation Sans (`default.woff2`) | emitted, never loaded | SIL OFL 1.1 | its license, or strip the file from the build |
 | rvfc-polyfill | **not shipped** | **GPL-3.0** | nothing: aliased to an empty module |
 
-The npm license string also names NTP, BSL-1.0, Zlib and MIT-Modern-Variant (from the bundled C libraries' sub-files). The simplest correct route is to run JASSUB's `make dist/license/all` at the same tag and ship that file whole.
+The npm license string also names NTP, BSL-1.0, Zlib and MIT-Modern-Variant (from the bundled C libraries' sub-files).
+
+**Shipped (2026-12-05).** JASSUB doesn't tag its releases: 2.5.36 is commit `ed0edc71b5` (published to npm five minutes after it), built with Emscripten 6.0.12, with five submodules (libass, FriBidi, FreeType, HarfBuzz, Brotli; no expat, though `Makefile_licence` still lists it). Instead of running JASSUB's license scripts, `apps/desktop/notices/sources.json` pins each library's license files at its submodule commit, and Emscripten's runtime, musl, libc++, libc++abi, compiler-rt and mimalloc texts at 6.0.12. `scripts/fetch-notices.mjs` fetches them into `notices/texts/`, and `scripts/notices.mjs` writes them, with every bundled npm package's texts, into `THIRD_PARTY_NOTICES.txt`, which the installer ships next to the app. Each release attaches the JASSUB and FriBidi sources at those commits (`scripts/release/sources.mjs`). Liberation Sans is no longer emitted: the build removes jassub.js's reference to it (`scripts/vite-plugins.ts`), since the app always passes a bundled face as `defaultFont`.
 
 `lfa-ponyfill`'s install script (it downloads a Google Fonts list) is turned off in `pnpm-workspace.yaml`; it's only used if `queryFonts` is `'localandremote'`, which we never set.
 
