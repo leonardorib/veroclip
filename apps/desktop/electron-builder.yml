@@ -1,0 +1,73 @@
+# Unsigned v0 builds (D-022): Windows NSIS (expect SmartScreen) and macOS ad-hoc signed.
+appId: com.veroclip.app
+productName: VeroClip
+copyright: Copyright © 2026 the VeroClip contributors
+directories:
+  output: release/${version}
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - "!**/*.map"
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/node_modules/sherpa-onnx-*/**"
+  # JASSUB's WASM contains FriBidi (LGPL-2.1): kept outside the archive so users can
+  # replace it, as the LGPL allows. The veroclip-app:// handler reads it transparently.
+  - "out/renderer/assets/jassub-*.wasm"
+extraResources:
+  # ffmpeg and ffprobe (D-012). yt-dlp and Deno are a separate add-on, downloaded on demand
+  # (D-028): never package copies an older checkout's script left in resources/bin.
+  - from: resources/bin/${platform}-${arch}
+    to: bin
+    filter:
+      - "**/*"
+      - "!yt-dlp/**"
+      - "!deno"
+      - "!deno.exe"
+      - "!ytdlp-BUILDINFO.txt"
+      - "!licenses/yt-dlp-*"
+      - "!licenses/deno-*"
+  # Caption fonts for libass (D-013); render/fonts.ts reads resources/fonts.
+  - from: ../../packages/captions/fonts/ttf
+    to: fonts
+    filter:
+      - "*.ttf"
+  - from: ../../packages/captions/fonts
+    to: fonts/licenses
+    filter:
+      - "OFL-*.txt"
+# Security basics from day one (v0.md §3).
+electronFuses:
+  runAsNode: false
+  # Off (D-035): on macOS it reads a Keychain key, which prompts unsigned builds after
+  # every update, and VeroClip keeps no cookies worth encrypting.
+  enableCookieEncryption: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+# App icons: drawn from the logo by scripts/make-icons.mjs (`pnpm --filter @veroclip/desktop icons`).
+mac:
+  icon: icon-mac.png
+  category: public.app-category.video
+  target:
+    - target: dmg
+    - target: zip
+  identity: "-"
+  hardenedRuntime: false
+  artifactName: VeroClip-${version}-mac-${arch}.${ext}
+win:
+  icon: icon-win.png
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: VeroClip-${version}-win-${arch}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+publish: null

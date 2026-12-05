@@ -1,0 +1,23 @@
+{
+  "name": "@veroclip/clip-finder",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "eval": "node --env-file-if-exists=../../.env.local --import ./eval/register.mjs eval/cli.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.99",
+    "@ai-sdk/google": "^4.0.114",
+    "@ai-sdk/openai": "^4.0.111",
+    "@ai-sdk/openai-compatible": "^3.0.87",
+    "@veroclip/core": "workspace:*",
+    "ai": "^7.0.165",
+    "zod": "^4.6.7"
+  }
+}

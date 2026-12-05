@@ -1,0 +1,549 @@
+{
+  "app": {
+    "name": "VeroClip",
+    "tagline": "Transforme vídeos longos em cortes curtos, no seu próprio computador."
+  },
+  "common": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "continue": "Continuar",
+    "delete": "Excluir",
+    "done": "Concluído",
+    "edit": "Editar",
+    "export": "Exportar",
+    "loading": "Carregando…",
+    "more": "Mais",
+    "rename": "Renomear",
+    "retry": "Tentar de novo",
+    "save": "Salvar",
+    "skip": "Pular",
+    "showInFolder": "Mostrar na pasta",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "duration": "Duração",
+    "minutesShort": "{{count}} min",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "lessThanMinute": "menos de um minuto",
+    "hoursMinutesShort": "{{h}} h {{m}} min",
+    "hoursShort": "{{h}} h"
+  },
+  "nav": {
+    "videos": "Vídeos",
+    "settings": "Configurações"
+  },
+  "languages": {
+    "en": "Inglês",
+    "pt": "Português",
+    "es": "Espanhol",
+    "fr": "Francês",
+    "de": "Alemão",
+    "it": "Italiano",
+    "needsCloudKey": "{{language}} (requer uma chave de transcrição na nuvem)"
+  },
+  "library": {
+    "title": "Vídeos",
+    "inputPlaceholder": "Solte um arquivo ou cole um link",
+    "chooseFile": "Escolher arquivo",
+    "findClips": "Encontrar cortes",
+    "videoLanguage": "Idioma do vídeo",
+    "dropHere": "Solte o vídeo aqui",
+    "emptyTitle": "Nenhum vídeo ainda",
+    "emptyHint": "Comece com um vídeo curto, de 10 a 20 minutos, para ver como funciona.",
+    "status": {
+      "processing": "Processando",
+      "ready": "Pronto",
+      "failed": "Falhou",
+      "queued": "Na fila"
+    },
+    "clipsCount_one": "{{count}} corte",
+    "clipsCount_other": "{{count}} cortes",
+    "menu": {
+      "rename": "Renomear",
+      "showInFolder": "Mostrar na pasta",
+      "delete": "Excluir"
+    },
+    "deleteConfirm": "Excluir “{{name}}”? Os cortes e as edições serão removidos. O arquivo de vídeo original é mantido.",
+    "rightsTitle": "Você tem os direitos sobre este vídeo?",
+    "rightsBody": "Importe apenas vídeos que são seus ou que você tem permissão para usar. Você é responsável pelo conteúdo que importa.",
+    "rightsConfirm": "Tenho os direitos",
+    "estimate": {
+      "local": "Transcrição: cerca de {{time}} neste computador.",
+      "groq": "Transcrição: cerca de {{time}} com a Groq.",
+      "groqPartial": "Seu plano da Groq transcreve {{now}} agora mesmo. O vídeo inteiro: cerca de {{time}}.",
+      "firstPart": "Só os primeiros {{now}}",
+      "longWait": "É uma espera longa. Você pode processar só uma parte do vídeo, ou transcrever na nuvem com a Groq.",
+      "fasterWithGroq": "Mais rápido com a Groq",
+      "partOfVideo": "Só uma parte do vídeo",
+      "wholeVideo": "Vídeo inteiro",
+      "from": "De",
+      "to": "Até",
+      "rangeHint": "Só esta parte é transcrita e usada na busca de cortes.",
+      "invalidRange": "Use h:mm:ss, com o fim depois do início."
+    }
+  },
+  "processing": {
+    "title": "Processando",
+    "stages": {
+      "download": "Baixando",
+      "prepare": "Preparando o vídeo",
+      "transcribe": "Transcrevendo",
+      "findClips": "Encontrando cortes",
+      "preview": "Otimizando para edição",
+      "analyzeFaces": "Analisando rostos"
+    },
+    "stageStatus": {
+      "pending": "Aguardando",
+      "running": "Em andamento",
+      "done": "Concluído",
+      "failed": "Falhou",
+      "skipped": "Ignorado"
+    },
+    "eta": "Faltam cerca de {{time}}",
+    "cancel": "Cancelar processamento",
+    "transcribe": {
+      "split": "Groq: {{cloud}} prontos · este computador: {{local}} prontos",
+      "waiting": "O limite da Groq foi atingido por enquanto. Ela volta em cerca de {{time}}; este computador continua enquanto isso.",
+      "waitingFree": "O plano gratuito da Groq transcreve cerca de {{amount}} de áudio por hora. Este computador está fazendo parte do vídeo enquanto isso. Para aumentar o limite, adicione um cartão na Groq.",
+      "stopped": {
+        "unauthorized": "A Groq recusou a chave, então o restante é transcrito neste computador. Confira a chave em Configurações → Transcrição.",
+        "spend-cap": "Sua conta da Groq atingiu o limite de gastos, então o restante é transcrito neste computador.",
+        "daily-limit": "O limite diário da Groq foi atingido, então o restante é transcrito neste computador. Um cartão na Groq aumenta o limite.",
+        "offline": "Sem conexão com a Groq, então o restante é transcrito neste computador.",
+        "failed": "A Groq não está respondendo como esperado, então o restante é transcrito neste computador."
+      },
+      "addCard": "Adicionar um cartão na Groq"
+    }
+  },
+  "clips": {
+    "title_one": "{{count}} corte",
+    "title_other": "{{count}} cortes",
+    "exportAll": "Exportar todos",
+    "exportSelected": "Exportar selecionados ({{count}})",
+    "findMore": "Encontrar mais cortes",
+    "rankScore": "#{{rank}} · {{score}}/100",
+    "reason": "Por que este corte",
+    "hook": "Gancho",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos",
+    "favorite": "Favorito",
+    "mute": "Silenciar",
+    "unmute": "Ativar o som",
+    "duplicate": "Duplicar",
+    "copyTitle": "{{title}} (cópia)",
+    "duplicated": "Corte duplicado",
+    "deleteConfirm": "Excluir o corte “{{title}}”? As edições dele também são removidas.",
+    "deleted": "Corte excluído",
+    "empty": "Nenhum corte foi encontrado neste vídeo.",
+    "sourceTimeline": "Onde cada corte está no vídeo",
+    "select": "Selecionar para exportar",
+    "findingMore": "Procurando mais cortes…",
+    "foundMore_one": "{{count}} corte novo encontrado",
+    "foundMore_other": "{{count}} cortes novos encontrados",
+    "noMore": "Nenhum corte novo encontrado. Os melhores momentos já estão aqui.",
+    "framingTooSlow_one": "O enquadramento automático foi pulado em {{count}} corte: encontrar os rostos demorou demais neste computador. Ele fica centralizado, e você pode ajustá-lo no editor.",
+    "framingTooSlow_other": "O enquadramento automático foi pulado em {{count}} cortes: encontrar os rostos demorou demais neste computador. Eles ficam centralizados, e você pode ajustá-los no editor.",
+    "framingFailed_one": "O enquadramento automático não funcionou em {{count}} corte. Ele fica centralizado, e você pode ajustá-lo no editor.",
+    "framingFailed_other": "O enquadramento automático não funcionou em {{count}} cortes. Eles ficam centralizados, e você pode ajustá-los no editor."
+  },
+  "editor": {
+    "clipSwitcher": "#{{rank}}",
+    "tools": {
+      "trim": "Aparar",
+      "reframe": "Enquadrar",
+      "captions": "Legendas"
+    },
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "hideTimeline": "Ocultar linha do tempo",
+    "showTimeline": "Mostrar linha do tempo",
+    "trim": {
+      "search": "Pesquisar na transcrição",
+      "removed": "[…]",
+      "hint": "Clique em uma frase para removê-la ou trazê-la de volta.",
+      "noTranscript": "Não há transcrição para esta parte do vídeo.",
+      "clearSearch": "Limpar a pesquisa",
+      "noMatches": "Nenhuma frase corresponde à pesquisa.",
+      "clipStart": "Início do corte",
+      "clipEnd": "Fim do corte",
+      "seekTo": "Ir para {{time}}",
+      "remove": "Clique para remover esta frase",
+      "restore": "Clique para trazer esta frase de volta",
+      "add": "Clique para incluir esta frase no corte"
+    },
+    "reframe": {
+      "format": "Formato de saída",
+      "formats": {
+        "vertical": "Vertical 9:16",
+        "square": "Quadrado 1:1",
+        "portrait": "Retrato 4:5"
+      },
+      "resetToAuto": "Voltar ao automático",
+      "layout": "Layout",
+      "layouts": {
+        "single": "Único",
+        "split": "Dividido",
+        "fit": "Inteiro"
+      },
+      "applyToShot": "Aplicar a todos os segmentos desta tomada",
+      "aiBehavior": "Comportamento da IA",
+      "focus": "Foco",
+      "focusSpeaker": "Quem fala",
+      "focusEveryone": "Todos",
+      "allowedLayouts": "Layouts que a IA pode usar",
+      "segments": "Segmentos",
+      "segmentOption": "Segmento {{index}} de {{count}} · {{layout}} · {{time}}",
+      "segmentShort": "{{index}} de {{count}} · {{layout}}",
+      "zoom": "Zoom",
+      "top": "Em cima",
+      "bottom": "Embaixo",
+      "cropArea": "Área do enquadramento. Arraste ou use as setas do teclado.",
+      "fitHint": "O quadro inteiro aparece sobre uma cópia desfocada dele mesmo.",
+      "aiHint": "Mudar estas opções reenquadra os segmentos automáticos do corte. Os segmentos que você editou são mantidos.",
+      "replanning": "Reenquadrando o corte…",
+      "replanningSpeaker": "Vendo quem está falando. Isso pode levar um minuto.",
+      "replanFailed": "Não foi possível reenquadrar o corte, então nada mudou. Tente de novo."
+    },
+    "captions": {
+      "enabled": "Mostrar legendas",
+      "tabs": {
+        "text": "Texto",
+        "presets": "Modelos",
+        "style": "Estilo"
+      },
+      "applyToAll": "Aplicar este estilo a todos os cortes do projeto",
+      "textHint": "Clique em uma palavra para corrigi-la. Os tempos continuam os mesmos; uma palavra vazia fica oculta.",
+      "resetText": "Desfazer correções",
+      "editWord": "Palavra da legenda",
+      "sample": "Cada palavra conta muito",
+      "presetHint": "Escolher um modelo desfaz as mudanças de estilo.",
+      "appliedToAll_one": "Estilo aplicado a {{count}} outro corte.",
+      "appliedToAll_other": "Estilo aplicado a {{count}} outros cortes.",
+      "move": "Legendas: arraste para mover",
+      "style": {
+        "reset": "Restaurar estilo",
+        "position": "Posição",
+        "vertical": "Altura na tela",
+        "horizontal": "Da esquerda para a direita",
+        "positionHint": "Ou arraste as legendas no vídeo.",
+        "highlight": "Destaque",
+        "highlightColor": "Cor da palavra falada",
+        "highlightBox": "Caixa atrás da palavra falada",
+        "keywordColor": "Cor das palavras-chave",
+        "typography": "Tipografia",
+        "font": "Fonte",
+        "weight": "Peso",
+        "weights": {
+          "w400": "Regular",
+          "w600": "Seminegrito",
+          "w800": "Extranegrito",
+          "w900": "Black"
+        },
+        "size": "Tamanho",
+        "uppercase": "Maiúsculas",
+        "effects": "Cores e efeitos",
+        "textColor": "Cor do texto",
+        "outline": "Cor do contorno",
+        "outlineWidth": "Espessura do contorno",
+        "shadow": "Cor da sombra",
+        "shadowDepth": "Distância da sombra",
+        "box": "Caixa atrás das linhas",
+        "display": "Exibição",
+        "lines": "Linhas",
+        "charsPerLine": "Caracteres por linha",
+        "wordsAtOnce": "Palavras na tela ao mesmo tempo",
+        "margin": "Margens laterais"
+      }
+    },
+    "toolsLabel": "Ferramentas de edição",
+    "tracks": {
+      "captions": "Legendas",
+      "audio": "Áudio",
+      "segments": "Segmentos"
+    },
+    "backToClips": "Voltar aos cortes",
+    "previewMissing": "A prévia deste vídeo não foi encontrada. Processe o vídeo de novo para editá-lo.",
+    "renameClip": "Renomear corte",
+    "renameHint": "O título é usado no nome do arquivo exportado.",
+    "save": {
+      "saved": "Salvo",
+      "pending": "Salvando…",
+      "saving": "Salvando…",
+      "error": "Não salvo"
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "space": "Espaço",
+      "playPause": "Reproduzir ou pausar",
+      "frame": "Um quadro para trás ou para a frente",
+      "second": "Um segundo para trás ou para a frente",
+      "split": "Dividir o segmento no cursor",
+      "delete": "Delete",
+      "remove": "Remover a frase ou o segmento selecionado"
+    },
+    "timeline": {
+      "cut": "Corte",
+      "boundary": "Arraste para mover o limite do segmento",
+      "zoom": "Zoom da linha do tempo",
+      "zoomIn": "Aproximar",
+      "zoomOut": "Afastar",
+      "split": "Dividir no cursor (S)",
+      "delete": "Remover a frase ou o segmento selecionado (Delete)"
+    }
+  },
+  "export": {
+    "title": "Exportar",
+    "formats": "Formatos",
+    "quality": "Qualidade",
+    "qualities": {
+      "high": "Alta (1080p)",
+      "standard": "Padrão (720p)"
+    },
+    "destination": "Salvar em",
+    "chooseFolder": "Escolher pasta",
+    "clips": "Cortes",
+    "start": "Exportar",
+    "progress": "Exportando {{done}} de {{total}}",
+    "finished": "Exportação concluída",
+    "clipsCount_one": "{{count}} corte",
+    "clipsCount_other": "{{count}} cortes",
+    "filesCount_one": "{{count}} arquivo",
+    "filesCount_other": "{{count}} arquivos",
+    "cancel": "Cancelar exportação",
+    "status": {
+      "queued": "Aguardando",
+      "running": "Exportando",
+      "done": "Concluído",
+      "failed": "Falhou",
+      "cancelled": "Cancelado"
+    },
+    "pickFormat": "Escolha pelo menos um formato."
+  },
+  "settings": {
+    "title": "Configurações",
+    "sections": {
+      "ai": "IA",
+      "languages": "Idiomas",
+      "output": "Saída",
+      "linkImport": "Importar de link",
+      "system": "Sistema",
+      "transcription": "Transcrição"
+    },
+    "ai": {
+      "provider": "Provedor",
+      "apiKey": "Chave de API",
+      "apiKeyHint": "Guardada neste computador. Só é enviada ao provedor que você escolher.",
+      "apiKeySaved": "Chave salva",
+      "model": "Modelo",
+      "modelHint": "Escolha uma sugestão ou digite qualquer ID de modelo.",
+      "modelDefault": "Padrão: {{model}}",
+      "modelNeeded": "ID do modelo (obrigatório)",
+      "baseUrl": "URL base personalizada (opcional)",
+      "ollamaAddress": "Endereço do Ollama",
+      "providers": {
+        "openai": "OpenAI",
+        "anthropic": "Anthropic",
+        "google": "Google Gemini",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama",
+        "openai-compatible": "Compatível com OpenAI (URL própria)"
+      },
+      "keyStored": "Há uma chave salva neste computador.",
+      "saveKey": "Salvar chave",
+      "replaceKey": "Substituir",
+      "removeKey": "Remover",
+      "keyRemoved": "Chave removida",
+      "tiers": {
+        "recommended": "recomendado",
+        "budget": "econômico",
+        "local": "local"
+      }
+    },
+    "languages": {
+      "ui": "Idioma do app",
+      "defaultVideo": "Idioma padrão dos vídeos",
+      "options": {
+        "system": "Igual ao sistema",
+        "en": "English",
+        "ptBR": "Português (Brasil)"
+      },
+      "short": {
+        "en": "EN",
+        "ptBR": "PT-BR"
+      }
+    },
+    "output": {
+      "folder": "Pasta padrão de exportação",
+      "quality": "Qualidade padrão"
+    },
+    "system": {
+      "encoder": "Codificador de vídeo",
+      "encoderUnknown": "Ainda não detectado",
+      "models": "Modelos instalados",
+      "noModels": "Nenhum modelo instalado ainda",
+      "diagnostics": "Exportar diagnóstico",
+      "diagnosticsHint": "Salva os registros do app e as informações do sistema em um arquivo que você pode anexar a um relato de problema. Nunca inclui seus vídeos, transcrições ou chaves.",
+      "diagnosticsSaved": "Diagnóstico salvo",
+      "about": "Sobre e licenças",
+      "version": "Versão {{version}}"
+    },
+    "theme": {
+      "label": "Aparência",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "licenses": {
+      "title": "Sobre e licenças",
+      "intro": "O VeroClip é software livre e de código aberto, sob a GNU AGPL 3.0 ou posterior. Ele é feito com outros softwares de código aberto, e cada componente mantém a própria licença.",
+      "ffmpegNotice": "O VeroClip executa o FFmpeg como um programa separado, compilado sem partes GPL ou não livres e licenciado sob a LGPL. Você pode obter o código-fonte exato do FFmpeg e nosso script de compilação na página de versões do VeroClip, ou o código do FFmpeg em ffmpeg.org.",
+      "ffmpegSource": "Código-fonte do FFmpeg",
+      "uses": {
+        "video": "Vídeo",
+        "captions": "Legendas",
+        "transcription": "Transcrição",
+        "faces": "Rastreamento de rostos",
+        "links": "Importação de links",
+        "ui": "Interface",
+        "fonts": "Fontes"
+      },
+      "onDemandTitle": "Baixados quando necessário",
+      "onDemandBody": "Não fazem parte do instalador. A importação de links os baixa das páginas oficiais de cada projeto na primeira vez que você a usa."
+    },
+    "transcription": {
+      "engine": "Transcrever com",
+      "engines": {
+        "local": "Este computador",
+        "groq": "Groq (nuvem)"
+      },
+      "localHint": "Grátis e privado. Em computadores mais lentos, um vídeo de uma hora pode levar 20 minutos ou mais.",
+      "groqHint": "Cerca de um minuto por hora de vídeo, com a sua própria chave da Groq.",
+      "needsKey": "Adicione uma chave da Groq abaixo para usar. Até lá, os vídeos são transcritos neste computador.",
+      "key": "Chave da Groq",
+      "keyHint": "Guardada neste computador. Só é enviada para a Groq.",
+      "keySaved": "Chave salva e verificada",
+      "aboutTitle": "Sobre a Groq",
+      "aboutWhat": "A Groq é uma empresa de nuvem que roda o Whisper, o modelo aberto da OpenAI, em chips próprios. Uma hora de áudio é transcrita em cerca de um minuto.",
+      "aboutSent": "Só o áudio é enviado para a Groq; o vídeo fica neste computador. A Groq não guarda o áudio por padrão. Para mais privacidade, ative a retenção zero de dados (Zero Data Retention) nas configurações da Groq.",
+      "aboutPlan": "O plano gratuito da Groq não pede cartão e transcreve cerca de 2 horas de áudio por hora (8 horas por dia). Vídeos mais longos também funcionam: o restante é feito neste computador. Com um cartão na Groq, o limite aumenta, e custa cerca de US$ 0,04 por hora de áudio.",
+      "getKey": "Criar uma chave na Groq",
+      "dataPolicy": "Política de dados da Groq",
+      "billing": "Planos e cobrança da Groq",
+      "test": "Testar chave",
+      "testOk": "A chave funciona.",
+      "plan": "Seu plano: {{amount}} de áudio por hora",
+      "planFree": "Seu plano: {{amount}} de áudio por hora (plano gratuito). Para aumentar o limite, adicione um cartão na Groq.",
+      "planUnknown": "O limite do seu plano aparece aqui depois do primeiro teste ou vídeo.",
+      "usage": "Este mês: {{amount}} enviados para a Groq, cerca de {{cost}}",
+      "usageNone": "Nada enviado para a Groq este mês.",
+      "usageHint": "Contado pelo VeroClip. As páginas da Groq têm os números exatos."
+    }
+  },
+  "firstRun": {
+    "welcomeTitle": "Boas-vindas ao VeroClip",
+    "welcomeBody": "O VeroClip encontra os melhores momentos dos seus vídeos longos e os transforma em cortes verticais. Tudo roda neste computador.",
+    "aiTitle": "Configure a IA",
+    "aiBody": "A busca de cortes usa um modelo de IA. Cole uma chave de API do seu provedor ou use o Ollama para rodar um modelo neste computador. Só o texto da transcrição é enviado.",
+    "aiSkip": "Configurar depois",
+    "modelTitle": "Baixe o modelo de fala",
+    "modelBody": "O VeroClip transcreve neste computador. O modelo de fala é baixado uma única vez.",
+    "modelDownload": "Baixar",
+    "doneTitle": "Tudo pronto",
+    "doneBody": "Solte seu primeiro vídeo para começar.",
+    "start": "Começar",
+    "step": "Etapa {{current}} de {{total}}"
+  },
+  "errors": {
+    "generic": "Algo deu errado. Tente de novo e, se continuar acontecendo, exporte o diagnóstico nas Configurações e anexe a um relato de problema.",
+    "fileNotFound": "O arquivo de vídeo não foi encontrado. Ele pode ter sido movido ou excluído.",
+    "noAudio": "Este vídeo não tem faixa de áudio, então não pode ser transcrito. Escolha um vídeo com som.",
+    "unsupportedFile": "Este arquivo não é um vídeo que o VeroClip consegue ler.",
+    "diskFull": "Não há espaço livre suficiente em disco. Libere espaço e tente de novo.",
+    "apiKeyRejected": "O provedor de IA recusou a chave de API. Confira a chave nas Configurações.",
+    "rateLimited": "O provedor de IA está limitando as solicitações. Espere um minuto e tente de novo.",
+    "offline": "Sem conexão com a internet. A busca de cortes precisa de internet; todo o resto funciona offline.",
+    "ollamaNotRunning": "O Ollama não está em execução. Abra o Ollama e tente de novo.",
+    "notAllowed": "Esta ação não está disponível agora.",
+    "apiKeyMissing": "A busca de cortes precisa de uma chave de API do provedor de IA escolhido. Adicione uma nas Configurações.",
+    "quotaExceeded": "Sua conta no provedor de IA está sem crédito. Adicione crédito no provedor e tente de novo.",
+    "aiConfigInvalid": "As configurações de IA não funcionam como estão. Confira o provedor, o modelo e a URL base nas Configurações.",
+    "modelNotFound": "O provedor de IA não conhece este modelo. Confira o nome do modelo nas Configurações (no Ollama, baixe o modelo antes).",
+    "aiTimeout": "O provedor de IA demorou demais para responder. Tente de novo; se continuar, escolha um modelo menor ou mais rápido.",
+    "ollamaTooSlow": "O modelo local não respondeu em 10 minutos. Se o Ollama parecer travado, reinicie-o e tente de novo. Caso contrário, este modelo é lento demais para este computador: escolha um menor nas Configurações ou um provedor de IA na nuvem com a sua chave.",
+    "aiServerError": "O provedor de IA teve um problema do lado dele. Espere alguns minutos e tente de novo.",
+    "aiInvalidOutput": "O modelo de IA não devolveu os cortes no formato esperado. Tente de novo ou escolha um modelo mais forte nas Configurações.",
+    "transcriptMissing": "Este vídeo ainda não foi transcrito. Processe-o de novo pela biblioteca.",
+    "cancelled": "O processamento foi cancelado. Clique em Tentar de novo para continuar de onde parou.",
+    "linkInvalid": "Isso não parece um link de vídeo. Cole o endereço completo, começando com https://, ou importe um arquivo de vídeo.",
+    "linkUnsupported": "O VeroClip não consegue importar este link. Ele funciona com links de um único vídeo, como um vídeo do YouTube. Baixe o vídeo você mesmo e importe o arquivo.",
+    "linkPrivate": "Este vídeo é privado. O VeroClip só importa vídeos públicos. Baixe o vídeo você mesmo e importe o arquivo.",
+    "linkSignIn": "Este vídeo exige login para ser assistido: ele pode ter restrição de idade, ser exclusivo para membros, ou o site está verificando se você é um robô. O VeroClip não consegue fazer login por você. Baixe o vídeo você mesmo e importe o arquivo.",
+    "linkGeoBlocked": "Este vídeo não está disponível no seu país. Se você conseguir o arquivo de vídeo de outra forma, importe o arquivo.",
+    "linkUnavailable": "Este vídeo não está mais disponível. Ele pode ter sido removido ou tornado privado. Confira o link ou importe um arquivo de vídeo.",
+    "linkLiveNotFinished": "Esta é uma transmissão ao vivo ou estreia que ainda não terminou. Tente de novo depois que ela acabar e o site processar a gravação.",
+    "linkOffline": "O VeroClip não consegue acessar a internet para baixar este vídeo. Confira sua conexão e tente de novo.",
+    "linkYtdlpOutdated": "O site mudou e esta versão do yt-dlp não consegue acompanhar. Atualize o yt-dlp e tente de novo, ou baixe o vídeo você mesmo e importe o arquivo.",
+    "linkDownloadFailed": "O download não terminou. Tente de novo em alguns minutos. Se continuar falhando, baixe o vídeo você mesmo e importe o arquivo.",
+    "linkToolsMissing": "Importar de um link precisa de um complemento gratuito (yt-dlp). Baixe-o em Configurações → Importar de link, ou baixe o vídeo você mesmo e importe o arquivo.",
+    "linkToolsDownloadFailed": "Não foi possível baixar o complemento de importação de links. Verifique sua conexão com a internet e tente de novo; o download continua de onde parou.",
+    "linkToolsBlocked": "O complemento de importação de links foi baixado, mas não conseguiu iniciar. Seu antivírus pode tê-lo bloqueado: permita o complemento e tente de novo, ou baixe o vídeo você mesmo e importe o arquivo.",
+    "linkToolsBusy": "O complemento de importação de links está em uso agora. Espere a importação de link ou o download atual terminar e tente de novo.",
+    "modelsMissing": "O modelo de fala ainda não foi baixado. Baixe-o em Configurações → Sistema (cerca de 670 MB, uma única vez).",
+    "modelDownloadFailed": "Não foi possível baixar o modelo de fala. Confira sua conexão com a internet e tente de novo; o download continua de onde parou.",
+    "transcriptionFailed": "A transcrição parou inesperadamente. Tente de novo; se continuar, exporte o diagnóstico nas Configurações e anexe a um relato de problema.",
+    "sttKeyRejected": "A Groq recusou a chave de transcrição. Confira a chave em Configurações → Transcrição, ou transcreva neste computador.",
+    "sttSpendCap": "Sua conta da Groq atingiu o limite mensal de gastos. Aumente o limite no site da Groq, ou transcreva neste computador.",
+    "sttDailyLimit": "O limite diário da Groq foi atingido. Tente de novo amanhã, adicione um cartão na Groq para aumentar o limite, ou transcreva neste computador.",
+    "speakerNeedsGraphics": "O foco em Quem fala precisa de aceleração gráfica, que não está disponível neste computador, então nada mudou. Use Todos, ou atualize o driver de vídeo e tente de novo.",
+    "faceAnalysisTooSlow": "Encontrar os rostos demorou demais neste computador, então o enquadramento não mudou. Você ainda pode ajustá-lo à mão."
+  },
+  "captions": {
+    "templates": {
+      "karaoke": "Karaokê",
+      "pop": "Destaque",
+      "oneWord": "Uma palavra",
+      "boxed": "Caixa",
+      "clean": "Limpo"
+    }
+  },
+  "models": {
+    "name": "Modelo de fala Parakeet v3",
+    "download": "Baixar ({{size}})",
+    "downloading": "Baixando… {{percent}}%",
+    "installed": "Instalado ({{size}})",
+    "cancel": "Cancelar",
+    "resume": "Tentar de novo (continua de onde parou)"
+  },
+  "linkTools": {
+    "dialogTitle": "A importação de links precisa de um complemento gratuito",
+    "dialogWhat": "O yt-dlp, uma ferramenta de código aberto, baixa o vídeo do link. O Deno executa o JavaScript de que alguns sites precisam.",
+    "dialogHow": "Os dois são baixados uma única vez ({{size}}), direto das páginas oficiais de cada projeto, e verificados antes do uso.",
+    "damagedTitle": "O complemento de importação de links precisa de reparo",
+    "unsupportedTitle": "A importação de links não está disponível neste sistema",
+    "unsupportedHint": "Baixe o vídeo você mesmo e importe o arquivo.",
+    "addon": "Complemento",
+    "summary": "O yt-dlp baixa vídeos a partir de links, e o Deno executa o JavaScript de que alguns sites precisam. Os dois são de código aberto e vêm das páginas oficiais de cada projeto.",
+    "notInstalled": "Ainda não instalado. A importação de links oferece o download na primeira vez que você colar um link.",
+    "download": "Baixar",
+    "downloadSize": "Baixar ({{size}})",
+    "versions": "yt-dlp {{ytdlp}} · Deno {{deno}}",
+    "checkUpdates": "Procurar atualizações",
+    "upToDate": "Tudo atualizado",
+    "updatedTo": "Atualizado para o yt-dlp {{version}}",
+    "updateAndRetry": "Atualizar o yt-dlp e tentar de novo",
+    "alreadyNewest": "Você já tem a versão mais recente do yt-dlp ({{version}}). Talvez a correção ainda não tenha saído: tente de novo em um ou dois dias, ou baixe o vídeo você mesmo e importe o arquivo.",
+    "downloadAddon": "Baixar o complemento…",
+    "remove": "Remover",
+    "damaged": "O complemento está incompleto: falta um arquivo, talvez removido por um antivírus. Reparar baixa tudo de novo.",
+    "repair": "Reparar",
+    "unsupported": "A importação de links não está disponível neste sistema.",
+    "activity": {
+      "download": "Baixando… {{percent}}%",
+      "extract": "Descompactando…",
+      "verify": "Verificando se funciona…",
+      "check": "Procurando atualizações…",
+      "remove": "Removendo…"
+    }
+  }
+}

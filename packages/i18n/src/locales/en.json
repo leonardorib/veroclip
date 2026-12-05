@@ -1,0 +1,549 @@
+{
+  "app": {
+    "name": "VeroClip",
+    "tagline": "Turn long videos into short clips, on your own computer."
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "delete": "Delete",
+    "done": "Done",
+    "edit": "Edit",
+    "export": "Export",
+    "loading": "Loading…",
+    "more": "More",
+    "rename": "Rename",
+    "retry": "Try again",
+    "save": "Save",
+    "skip": "Skip",
+    "showInFolder": "Show in folder",
+    "undo": "Undo",
+    "redo": "Redo",
+    "duration": "Duration",
+    "minutesShort": "{{count}} min",
+    "previous": "Previous",
+    "next": "Next",
+    "lessThanMinute": "less than a minute",
+    "hoursMinutesShort": "{{h}} h {{m}} min",
+    "hoursShort": "{{h}} h"
+  },
+  "nav": {
+    "videos": "Videos",
+    "settings": "Settings"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Portuguese",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "it": "Italian",
+    "needsCloudKey": "{{language}} (needs a cloud speech-to-text key)"
+  },
+  "library": {
+    "title": "Videos",
+    "inputPlaceholder": "Drop a file or paste a link",
+    "chooseFile": "Choose a file",
+    "findClips": "Find clips",
+    "videoLanguage": "Video language",
+    "dropHere": "Drop the video here",
+    "emptyTitle": "No videos yet",
+    "emptyHint": "Start with a short video, 10 to 20 minutes long, to see how it works.",
+    "status": {
+      "processing": "Processing",
+      "ready": "Ready",
+      "failed": "Failed",
+      "queued": "Queued"
+    },
+    "clipsCount_one": "{{count}} clip",
+    "clipsCount_other": "{{count}} clips",
+    "menu": {
+      "rename": "Rename",
+      "showInFolder": "Show in folder",
+      "delete": "Delete"
+    },
+    "deleteConfirm": "Delete “{{name}}”? Its clips and edits are removed. The original video file is kept.",
+    "rightsTitle": "Do you have the rights to this video?",
+    "rightsBody": "Only import videos you own or have permission to use. You are responsible for the content you import.",
+    "rightsConfirm": "I have the rights",
+    "estimate": {
+      "local": "Transcription: about {{time}} on this computer.",
+      "groq": "Transcription: about {{time}} with Groq.",
+      "groqPartial": "Your Groq plan can transcribe {{now}} right away. The whole video: about {{time}}.",
+      "firstPart": "Only the first {{now}}",
+      "longWait": "That’s a long wait. You can process only part of the video, or transcribe in the cloud with Groq.",
+      "fasterWithGroq": "Faster with Groq",
+      "partOfVideo": "Only part of the video",
+      "wholeVideo": "Whole video",
+      "from": "From",
+      "to": "To",
+      "rangeHint": "Only this part is transcribed and searched for clips.",
+      "invalidRange": "Use h:mm:ss, with the end after the start."
+    }
+  },
+  "processing": {
+    "title": "Processing",
+    "stages": {
+      "download": "Downloading",
+      "prepare": "Preparing the video",
+      "transcribe": "Transcribing",
+      "findClips": "Finding clips",
+      "preview": "Optimizing for editing",
+      "analyzeFaces": "Analyzing faces"
+    },
+    "stageStatus": {
+      "pending": "Waiting",
+      "running": "In progress",
+      "done": "Done",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "eta": "About {{time}} left",
+    "cancel": "Cancel processing",
+    "transcribe": {
+      "split": "Groq: {{cloud}} done · this computer: {{local}} done",
+      "waiting": "Groq’s limit is reached for now. It resumes in about {{time}}; this computer keeps going meanwhile.",
+      "waitingFree": "Groq’s free plan transcribes about {{amount}} of audio per hour. This computer is doing part of the video meanwhile. To raise the limit, add a card on Groq.",
+      "stopped": {
+        "unauthorized": "Groq rejected the key, so the rest is transcribed on this computer. Check the key in Settings → Transcription.",
+        "spend-cap": "Your Groq account reached its spending limit, so the rest is transcribed on this computer.",
+        "daily-limit": "Groq’s daily limit is reached, so the rest is transcribed on this computer. A card on Groq raises the limit.",
+        "offline": "No connection to Groq, so the rest is transcribed on this computer.",
+        "failed": "Groq isn’t answering as expected, so the rest is transcribed on this computer."
+      },
+      "addCard": "Add a card on Groq"
+    }
+  },
+  "clips": {
+    "title_one": "{{count}} clip",
+    "title_other": "{{count}} clips",
+    "exportAll": "Export all",
+    "exportSelected": "Export selected ({{count}})",
+    "findMore": "Find more clips",
+    "rankScore": "#{{rank}} · {{score}}/100",
+    "reason": "Why this clip",
+    "hook": "Hook",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "favorite": "Favorite",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "duplicate": "Duplicate",
+    "copyTitle": "{{title}} (copy)",
+    "duplicated": "Clip duplicated",
+    "deleteConfirm": "Delete the clip “{{title}}”? Your edits to it are removed too.",
+    "deleted": "Clip deleted",
+    "empty": "No clips were found in this video.",
+    "sourceTimeline": "Where each clip is in the video",
+    "select": "Select for export",
+    "findingMore": "Finding more clips…",
+    "foundMore_one": "Found {{count}} new clip",
+    "foundMore_other": "Found {{count}} new clips",
+    "noMore": "No new clips found. The best moments are already here.",
+    "framingTooSlow_one": "Automatic framing was skipped for {{count}} clip: finding faces took too long on this computer. It keeps a centered crop, which you can adjust in the editor.",
+    "framingTooSlow_other": "Automatic framing was skipped for {{count}} clips: finding faces took too long on this computer. They keep a centered crop, which you can adjust in the editor.",
+    "framingFailed_one": "Automatic framing didn’t work for {{count}} clip. It keeps a centered crop, which you can adjust in the editor.",
+    "framingFailed_other": "Automatic framing didn’t work for {{count}} clips. They keep a centered crop, which you can adjust in the editor."
+  },
+  "editor": {
+    "clipSwitcher": "#{{rank}}",
+    "tools": {
+      "trim": "Trim",
+      "reframe": "Reframe",
+      "captions": "Captions"
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "hideTimeline": "Hide timeline",
+    "showTimeline": "Show timeline",
+    "trim": {
+      "search": "Search the transcript",
+      "removed": "[…]",
+      "hint": "Click a sentence to remove it or bring it back.",
+      "noTranscript": "There is no transcript for this part of the video.",
+      "clearSearch": "Clear the search",
+      "noMatches": "No sentence matches your search.",
+      "clipStart": "Clip starts",
+      "clipEnd": "Clip ends",
+      "seekTo": "Go to {{time}}",
+      "remove": "Click to remove this sentence",
+      "restore": "Click to bring this sentence back",
+      "add": "Click to add this sentence to the clip"
+    },
+    "reframe": {
+      "format": "Output format",
+      "formats": {
+        "vertical": "Vertical 9:16",
+        "square": "Square 1:1",
+        "portrait": "Portrait 4:5"
+      },
+      "resetToAuto": "Reset to auto",
+      "layout": "Layout",
+      "layouts": {
+        "single": "Single",
+        "split": "Split",
+        "fit": "Fit"
+      },
+      "applyToShot": "Apply to every segment in this shot",
+      "aiBehavior": "AI behavior",
+      "focus": "Focus",
+      "focusSpeaker": "Speaker",
+      "focusEveryone": "Everyone",
+      "allowedLayouts": "Layouts the AI may use",
+      "segments": "Segments",
+      "segmentOption": "Segment {{index}} of {{count}} · {{layout}} · {{time}}",
+      "segmentShort": "{{index}} of {{count}} · {{layout}}",
+      "zoom": "Zoom",
+      "top": "Top",
+      "bottom": "Bottom",
+      "cropArea": "Crop area. Drag it, or use the arrow keys.",
+      "fitHint": "The whole frame is shown, over a blurred copy of itself.",
+      "aiHint": "Changing these re-frames the clip's automatic segments. Segments you edited are kept.",
+      "replanning": "Re-framing the clip…",
+      "replanningSpeaker": "Reading who's talking. This can take a minute.",
+      "replanFailed": "Couldn't re-frame the clip, so nothing changed. Try again."
+    },
+    "captions": {
+      "enabled": "Show captions",
+      "tabs": {
+        "text": "Text",
+        "presets": "Presets",
+        "style": "Style"
+      },
+      "applyToAll": "Apply this style to every clip in the project",
+      "textHint": "Click a word to fix it. Timings stay the same; an empty word is hidden.",
+      "resetText": "Undo text fixes",
+      "editWord": "Caption word",
+      "sample": "Make every word count",
+      "presetHint": "Choosing a preset resets the style changes.",
+      "appliedToAll_one": "Style applied to {{count}} other clip.",
+      "appliedToAll_other": "Style applied to {{count}} other clips.",
+      "move": "Captions: drag to move them",
+      "style": {
+        "reset": "Reset style",
+        "position": "Position",
+        "vertical": "Height on screen",
+        "horizontal": "Left to right",
+        "positionHint": "Or drag the captions on the video.",
+        "highlight": "Highlight",
+        "highlightColor": "Spoken word color",
+        "highlightBox": "Box behind the spoken word",
+        "keywordColor": "Keyword color",
+        "typography": "Typography",
+        "font": "Font",
+        "weight": "Weight",
+        "weights": {
+          "w400": "Regular",
+          "w600": "Semibold",
+          "w800": "Extra bold",
+          "w900": "Black"
+        },
+        "size": "Size",
+        "uppercase": "Uppercase",
+        "effects": "Colors and effects",
+        "textColor": "Text color",
+        "outline": "Outline color",
+        "outlineWidth": "Outline width",
+        "shadow": "Shadow color",
+        "shadowDepth": "Shadow distance",
+        "box": "Box behind the lines",
+        "display": "Display",
+        "lines": "Lines",
+        "charsPerLine": "Characters per line",
+        "wordsAtOnce": "Words on screen at once",
+        "margin": "Side margins"
+      }
+    },
+    "toolsLabel": "Editing tools",
+    "tracks": {
+      "captions": "Captions",
+      "audio": "Audio",
+      "segments": "Segments"
+    },
+    "backToClips": "Back to clips",
+    "previewMissing": "The preview of this video is missing. Process the video again to edit it.",
+    "renameClip": "Rename clip",
+    "renameHint": "The title is used for the exported file name.",
+    "save": {
+      "saved": "Saved",
+      "pending": "Saving…",
+      "saving": "Saving…",
+      "error": "Not saved"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "space": "Space",
+      "playPause": "Play or pause",
+      "frame": "One frame back or forward",
+      "second": "One second back or forward",
+      "split": "Split the segment at the playhead",
+      "delete": "Delete",
+      "remove": "Remove the selected sentence or segment"
+    },
+    "timeline": {
+      "cut": "Cut",
+      "boundary": "Drag to move the segment boundary",
+      "zoom": "Timeline zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "split": "Split at the playhead (S)",
+      "delete": "Remove the selected sentence or segment (Delete)"
+    }
+  },
+  "export": {
+    "title": "Export",
+    "formats": "Formats",
+    "quality": "Quality",
+    "qualities": {
+      "high": "High (1080p)",
+      "standard": "Standard (720p)"
+    },
+    "destination": "Save to",
+    "chooseFolder": "Choose folder",
+    "clips": "Clips",
+    "start": "Export",
+    "progress": "Exporting {{done}} of {{total}}",
+    "finished": "Export finished",
+    "clipsCount_one": "{{count}} clip",
+    "clipsCount_other": "{{count}} clips",
+    "filesCount_one": "{{count}} file",
+    "filesCount_other": "{{count}} files",
+    "cancel": "Cancel export",
+    "status": {
+      "queued": "Waiting",
+      "running": "Exporting",
+      "done": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "pickFormat": "Choose at least one format."
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "ai": "AI",
+      "languages": "Languages",
+      "output": "Output",
+      "linkImport": "Link import",
+      "system": "System",
+      "transcription": "Transcription"
+    },
+    "ai": {
+      "provider": "Provider",
+      "apiKey": "API key",
+      "apiKeyHint": "Stored on this computer. It is only sent to the provider you choose.",
+      "apiKeySaved": "Key saved",
+      "model": "Model",
+      "modelHint": "Pick a suggestion or type any model ID.",
+      "modelDefault": "Default: {{model}}",
+      "modelNeeded": "Model ID (required)",
+      "baseUrl": "Custom base URL (optional)",
+      "ollamaAddress": "Ollama address",
+      "providers": {
+        "openai": "OpenAI",
+        "anthropic": "Anthropic",
+        "google": "Google Gemini",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama",
+        "openai-compatible": "OpenAI-compatible (custom URL)"
+      },
+      "keyStored": "A key is saved on this computer.",
+      "saveKey": "Save key",
+      "replaceKey": "Replace",
+      "removeKey": "Remove",
+      "keyRemoved": "Key removed",
+      "tiers": {
+        "recommended": "recommended",
+        "budget": "budget",
+        "local": "local"
+      }
+    },
+    "languages": {
+      "ui": "App language",
+      "defaultVideo": "Default video language",
+      "options": {
+        "system": "Same as the system",
+        "en": "English",
+        "ptBR": "Português (Brasil)"
+      },
+      "short": {
+        "en": "EN",
+        "ptBR": "PT-BR"
+      }
+    },
+    "output": {
+      "folder": "Default export folder",
+      "quality": "Default quality"
+    },
+    "system": {
+      "encoder": "Video encoder",
+      "encoderUnknown": "Not detected yet",
+      "models": "Installed models",
+      "noModels": "No models installed yet",
+      "diagnostics": "Export diagnostics",
+      "diagnosticsHint": "Saves the app's logs and system information to one file you can attach to a bug report. It never includes your videos, transcripts or keys.",
+      "diagnosticsSaved": "Diagnostics saved",
+      "about": "About and licenses",
+      "version": "Version {{version}}"
+    },
+    "theme": {
+      "label": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "licenses": {
+      "title": "About and licenses",
+      "intro": "VeroClip is free, open-source software under the GNU AGPL 3.0 or later. It’s built on other open-source software, and each component keeps its own license.",
+      "ffmpegNotice": "VeroClip runs FFmpeg as a separate program, built without GPL or non-free parts and licensed under the LGPL. You can get the exact FFmpeg source and our build script from VeroClip’s releases page, or FFmpeg’s source from ffmpeg.org.",
+      "ffmpegSource": "FFmpeg source",
+      "uses": {
+        "video": "Video",
+        "captions": "Captions",
+        "transcription": "Transcription",
+        "faces": "Face tracking",
+        "links": "Link import",
+        "ui": "Interface",
+        "fonts": "Fonts"
+      },
+      "onDemandTitle": "Downloaded when needed",
+      "onDemandBody": "Not part of the installer. Link import downloads them from their official releases the first time you use it."
+    },
+    "transcription": {
+      "engine": "Transcribe with",
+      "engines": {
+        "local": "This computer",
+        "groq": "Groq (cloud)"
+      },
+      "localHint": "Free and private. On slower computers, a one-hour video can take 20 minutes or more.",
+      "groqHint": "About a minute per hour of video, with your own Groq key.",
+      "needsKey": "Add a Groq key below to use it. Until then, videos are transcribed on this computer.",
+      "key": "Groq key",
+      "keyHint": "Stored on this computer. It is only sent to Groq.",
+      "keySaved": "Key saved and checked",
+      "aboutTitle": "About Groq",
+      "aboutWhat": "Groq is a cloud company that runs OpenAI’s open Whisper model on its own chips, so an hour of audio is transcribed in about a minute.",
+      "aboutSent": "Only the audio is sent to Groq; your video stays on this computer. Groq doesn’t keep the audio by default. For extra privacy, turn on Zero Data Retention in Groq’s settings.",
+      "aboutPlan": "Groq’s free plan needs no card and transcribes about 2 hours of audio per hour (8 hours per day). Longer videos still work: the rest is done on this computer. With a card on Groq, the limit goes up, and it costs about $0.04 per hour of audio.",
+      "getKey": "Get a key on Groq",
+      "dataPolicy": "Groq’s data policy",
+      "billing": "Groq plans and billing",
+      "test": "Test key",
+      "testOk": "The key works.",
+      "plan": "Your plan: {{amount}} of audio per hour",
+      "planFree": "Your plan: {{amount}} of audio per hour (free plan). To raise the limit, add a card on Groq.",
+      "planUnknown": "Your plan’s limit shows here after the first test or video.",
+      "usage": "This month: {{amount}} sent to Groq, about {{cost}}",
+      "usageNone": "Nothing sent to Groq this month.",
+      "usageHint": "Counted by VeroClip. Groq’s own pages have the exact numbers."
+    }
+  },
+  "firstRun": {
+    "welcomeTitle": "Welcome to VeroClip",
+    "welcomeBody": "VeroClip finds the best moments in your long videos and turns them into vertical clips. Everything runs on this computer.",
+    "aiTitle": "Set up the AI",
+    "aiBody": "Clip finding uses an AI model. Paste an API key from your provider, or use Ollama to run a model on this computer. Only the transcript text is sent.",
+    "aiSkip": "Set up later",
+    "modelTitle": "Download the speech model",
+    "modelBody": "VeroClip transcribes on this computer. The speech model is downloaded once.",
+    "modelDownload": "Download",
+    "doneTitle": "All set",
+    "doneBody": "Drop your first video to get started.",
+    "start": "Get started",
+    "step": "Step {{current}} of {{total}}"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again, and if it keeps happening, export diagnostics from Settings and attach them to a bug report.",
+    "fileNotFound": "The video file can't be found. It may have been moved or deleted.",
+    "noAudio": "This video has no audio track, so it can't be transcribed. Choose a video with sound.",
+    "unsupportedFile": "This file isn't a video VeroClip can read.",
+    "diskFull": "There isn't enough free disk space. Free up some space and try again.",
+    "apiKeyRejected": "The AI provider rejected the API key. Check it in Settings.",
+    "rateLimited": "The AI provider is limiting requests. Wait a minute and try again.",
+    "offline": "No internet connection. Clip finding needs the internet; everything else works offline.",
+    "ollamaNotRunning": "Ollama isn't running. Start Ollama and try again.",
+    "notAllowed": "This action isn't available right now.",
+    "apiKeyMissing": "Clip finding needs an API key for the selected AI provider. Add one in Settings.",
+    "quotaExceeded": "Your AI provider account has no credit left. Add credit with the provider, then try again.",
+    "aiConfigInvalid": "The AI settings don’t work as entered. Check the provider, model and base URL in Settings.",
+    "modelNotFound": "The AI provider doesn’t know this model. Check the model name in Settings (in Ollama, download it first).",
+    "aiTimeout": "The AI provider took too long to answer. Try again; if it keeps happening, try a smaller or faster model.",
+    "ollamaTooSlow": "The local model didn't answer within 10 minutes. If Ollama seems stuck, restart it and try again. Otherwise this model is too slow for this computer: choose a smaller one in Settings, or a cloud AI provider with your own key.",
+    "aiServerError": "The AI provider had a problem on its side. Wait a few minutes and try again.",
+    "aiInvalidOutput": "The AI model didn’t return clips in the expected format. Try again, or choose a stronger model in Settings.",
+    "transcriptMissing": "This video hasn’t been transcribed yet. Process it again from the library.",
+    "cancelled": "Processing was cancelled. Click Try again to continue where it stopped.",
+    "linkInvalid": "That doesn't look like a link to a video. Paste the full address, starting with https://, or import a video file instead.",
+    "linkUnsupported": "VeroClip can't import this link. It works with links to a single video, such as a YouTube video. Download the video yourself and import the file instead.",
+    "linkPrivate": "This video is private. VeroClip can only import public videos. Download it yourself and import the file instead.",
+    "linkSignIn": "This video needs a sign-in to watch: it may be age-restricted, members-only, or the site is checking for bots. VeroClip can't sign in for you. Download the video yourself and import the file instead.",
+    "linkGeoBlocked": "This video isn't available in your country. If you can get the video file another way, import the file instead.",
+    "linkUnavailable": "This video isn't available anymore. It may have been removed or made private. Check the link, or import a video file instead.",
+    "linkLiveNotFinished": "This is a live stream or premiere that hasn't finished yet. Try again after it ends and the site has processed the recording.",
+    "linkOffline": "VeroClip can't reach the internet to download this video. Check your connection and try again.",
+    "linkYtdlpOutdated": "This site changed, and this version of yt-dlp can't keep up. Update yt-dlp and try again, or download the video yourself and import the file.",
+    "linkDownloadFailed": "The download didn't finish. Try again in a few minutes. If it keeps failing, download the video yourself and import the file.",
+    "linkToolsMissing": "Importing from a link needs a free add-on (yt-dlp). Download it in Settings → Link import, or download the video yourself and import the file.",
+    "linkToolsDownloadFailed": "Couldn't download the link-import add-on. Check your internet connection and try again; it continues where it stopped.",
+    "linkToolsBlocked": "The link-import add-on was downloaded but couldn't start. Your antivirus may have blocked it: allow it and try again, or download the video yourself and import the file.",
+    "linkToolsBusy": "The link-import add-on is in use right now. Wait for the current link import or download to finish, then try again.",
+    "modelsMissing": "The speech model isn’t downloaded yet. Download it in Settings → System (about 670 MB, once).",
+    "modelDownloadFailed": "The speech model couldn’t be downloaded. Check your internet connection and try again; the download resumes where it stopped.",
+    "transcriptionFailed": "Transcription stopped unexpectedly. Try again; if it keeps happening, export diagnostics from Settings and attach them to a bug report.",
+    "sttKeyRejected": "Groq rejected the transcription key. Check it in Settings → Transcription, or transcribe on this computer instead.",
+    "sttSpendCap": "Your Groq account reached its monthly spending limit. Raise it on Groq’s website, or transcribe on this computer instead.",
+    "sttDailyLimit": "Groq’s daily limit is reached. Try again tomorrow, add a card on Groq to raise it, or transcribe on this computer instead.",
+    "speakerNeedsGraphics": "Speaker framing needs graphics acceleration, which isn’t available on this computer, so nothing changed. Use Everyone, or update your graphics driver and try again.",
+    "faceAnalysisTooSlow": "Finding faces took too long on this computer, so the framing didn’t change. You can still adjust it by hand."
+  },
+  "captions": {
+    "templates": {
+      "karaoke": "Karaoke",
+      "pop": "Pop",
+      "oneWord": "One word",
+      "boxed": "Boxed",
+      "clean": "Clean"
+    }
+  },
+  "models": {
+    "name": "Parakeet v3 speech model",
+    "download": "Download ({{size}})",
+    "downloading": "Downloading… {{percent}}%",
+    "installed": "Installed ({{size}})",
+    "cancel": "Cancel",
+    "resume": "Try again (resumes)"
+  },
+  "linkTools": {
+    "dialogTitle": "Link import needs a free add-on",
+    "dialogWhat": "yt-dlp, an open-source tool, downloads the video from the link. Deno runs the JavaScript that some sites need.",
+    "dialogHow": "Both are downloaded once ({{size}}) from their official releases and checked before use.",
+    "damagedTitle": "The link-import add-on needs a repair",
+    "unsupportedTitle": "Link import isn't available on this system",
+    "unsupportedHint": "Download the video yourself and import the file instead.",
+    "addon": "Add-on",
+    "summary": "yt-dlp downloads videos from links, and Deno runs the JavaScript some sites need. Both are open source and come from their official releases.",
+    "notInstalled": "Not installed yet. Link import offers to download it the first time you paste a link.",
+    "download": "Download",
+    "downloadSize": "Download ({{size}})",
+    "versions": "yt-dlp {{ytdlp}} · Deno {{deno}}",
+    "checkUpdates": "Check for updates",
+    "upToDate": "Up to date",
+    "updatedTo": "Updated to yt-dlp {{version}}",
+    "updateAndRetry": "Update yt-dlp and try again",
+    "alreadyNewest": "You already have the newest yt-dlp ({{version}}). A fix may not be out yet: try again in a day or two, or download the video yourself and import the file.",
+    "downloadAddon": "Download the add-on…",
+    "remove": "Remove",
+    "damaged": "The add-on is incomplete: a file is missing, perhaps removed by an antivirus. Repair downloads it again.",
+    "repair": "Repair",
+    "unsupported": "Link import isn't available on this system.",
+    "activity": {
+      "download": "Downloading… {{percent}}%",
+      "extract": "Unpacking…",
+      "verify": "Checking that it runs…",
+      "check": "Checking for updates…",
+      "remove": "Removing…"
+    }
+  }
+}

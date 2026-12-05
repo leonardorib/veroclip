@@ -1,0 +1,30 @@
+{
+  "name": "veroclip",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @veroclip/desktop dev",
+    "cli": "pnpm --filter @veroclip/desktop cli",
+    "build": "pnpm --filter @veroclip/desktop build",
+    "package": "pnpm --filter @veroclip/desktop package",
+    "test": "vitest run",
+    "e2e": "pnpm --filter @veroclip/desktop e2e",
+    "screenshots": "pnpm --filter @veroclip/desktop screenshots",
+    "lint": "biome check . && pnpm -r --parallel typecheck",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "eval": "pnpm --filter @veroclip/clip-finder eval",
+    "fixtures": "node scripts/make-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.6",
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+name: Idea or feature request
+description: Suggest something VeroClip could do better. (English or Portuguese is fine.)
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or the situation, more than the solution. For example, "my interviews have three people and the split screen only fits two".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine it working, if you have an idea.
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        VeroClip runs entirely on your computer, with no account and no server of ours, and only sends transcript text to the AI provider you choose. Ideas that need a VeroClip server or account are out of scope.

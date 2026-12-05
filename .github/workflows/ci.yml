@@ -1,0 +1,167 @@
+# CI (v0.md M0, D-024). Runs once the owner pushes to a remote; agents never push.
+# - Every push: the Windows ffmpeg (cross-compiled on Linux, D-030), then on Windows: lint, unit
+#   tests, the ffmpeg checks run for real, the Electron tests and the unsigned installer.
+# - macOS: on demand and once a day (agents already test macOS locally).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: Also run the macOS job
+        type: boolean
+        default: true
+  schedule:
+    - cron: "17 6 * * *"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VEROCLIP_FFMPEG_BUILD_DIR: ${{ github.workspace }}/.cache/ffmpeg-build
+
+jobs:
+  # Our own LGPL ffmpeg for Windows, cross-compiled with MinGW-w64 (D-030). Cached until the
+  # build script changes; the Windows job gets it as an artifact.
+  ffmpeg-windows:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Only the finished folder (~72 MB): a changed script means a fresh build anyway.
+      - name: Cache the Windows ffmpeg build
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: apps/desktop/resources/bin/win32-x64
+          key: ffmpeg-win64-${{ hashFiles('scripts/ffmpeg/build-windows.sh') }}
+      - name: Build tools (MinGW-w64)
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 meson ninja-build nasm cmake pkg-config
+      - name: Build the LGPL ffmpeg for Windows
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: bash scripts/ffmpeg/build-windows.sh
+      - name: Check the binaries (read, not run)
+        run: node scripts/ffmpeg/verify-windows.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-win32-x64
+          path: apps/desktop/resources/bin/win32-x64
+          if-no-files-found: error
+
+  windows:
+    if: github.event_name != 'schedule'
+    needs: ffmpeg-windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ffmpeg-win32-x64
+          path: apps/desktop/resources/bin/win32-x64
+      - name: Check the Windows ffmpeg (run on Windows this time)
+        run: node scripts/ffmpeg/verify-windows.mjs
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Cache the speech models (Parakeet v3 int8 + Silero VAD, ~670 MB)
+        uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: speech-models-${{ hashFiles('apps/desktop/src/main/transcription/models.ts') }}
+      - name: Download the speech models (checksummed, resumable)
+        run: pnpm cli models download
+        env:
+          VEROCLIP_DATA_DIR: ${{ github.workspace }}/.cache/cli-data
+          VEROCLIP_MODELS_DIR: ${{ github.workspace }}/.cache/models
+      - name: End-to-end tests (Playwright for Electron, incl. fixture → exported clip)
+        run: pnpm e2e
+        env:
+          VEROCLIP_MODELS_DIR: ${{ github.workspace }}/.cache/models
+      - name: Unsigned Windows installer
+        run: pnpm package --win --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veroclip-windows
+          path: apps/desktop/release/*/*.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: windows-test-results
+          path: .artifacts/test-results
+          if-no-files-found: ignore
+
+  macos:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.macos)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Cache the LGPL ffmpeg build
+        id: ffmpeg-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/ffmpeg-build
+            apps/desktop/resources/bin/darwin-arm64
+          key: ffmpeg-mac-arm64-${{ hashFiles('scripts/ffmpeg/build-macos.sh') }}
+      - name: Build tools for ffmpeg
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: brew install meson ninja nasm pkgconf
+      - name: Build the LGPL ffmpeg (arm64)
+        run: bash scripts/ffmpeg/build-macos.sh arm64
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Cache the speech models (Parakeet v3 int8 + Silero VAD, ~670 MB)
+        uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: speech-models-${{ hashFiles('apps/desktop/src/main/transcription/models.ts') }}
+      - name: Download the speech models (checksummed, resumable)
+        run: pnpm cli models download
+        env:
+          VEROCLIP_DATA_DIR: ${{ github.workspace }}/.cache/cli-data
+          VEROCLIP_MODELS_DIR: ${{ github.workspace }}/.cache/models
+      - name: End-to-end tests (Playwright for Electron, incl. fixture → exported clip)
+        run: pnpm e2e
+        env:
+          VEROCLIP_MODELS_DIR: ${{ github.workspace }}/.cache/models
+      - name: Unsigned (ad-hoc) macOS app
+        run: pnpm package --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veroclip-macos
+          path: |
+            apps/desktop/release/*/*.dmg
+            apps/desktop/release/*/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: macos-test-results
+          path: .artifacts/test-results
+          if-no-files-found: ignore

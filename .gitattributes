@@ -1,0 +1,16 @@
+# LF everywhere, including Windows checkouts: Biome checks for LF, and
+# Git for Windows defaults to core.autocrlf=true.
+* text=auto eol=lf
+
+# Upstream font licenses: keep their bytes as shipped.
+packages/captions/fonts/*.txt -text
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.mp4 binary
+*.ttf binary
+*.woff2 binary
+*.task binary
+*.onnx binary

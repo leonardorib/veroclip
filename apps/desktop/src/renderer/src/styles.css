@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens (design.md "Look"). The brand accent is ONE token: change --brand
+ * (and its foreground) to rebrand. Everything else is a restrained neutral palette.
+ */
+:root {
+  --brand: oklch(0.66 0.19 42);
+  --brand-foreground: oklch(0.99 0 0);
+
+  --radius: 0.875rem;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --background: oklch(0.985 0.002 270);
+  --foreground: oklch(0.2 0.01 270);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.955 0.004 270);
+  --secondary-foreground: oklch(0.25 0.01 270);
+  --muted: oklch(0.955 0.004 270);
+  --muted-foreground: oklch(0.5 0.012 270);
+  --accent: oklch(0.945 0.006 270);
+  --accent-foreground: oklch(0.22 0.01 270);
+  --destructive: oklch(0.58 0.22 27);
+  --success: oklch(0.6 0.15 155);
+  --border: oklch(0.91 0.005 270);
+  --input: oklch(0.9 0.005 270);
+  --ring: color-mix(in oklch, var(--brand) 60%, transparent);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 16px oklch(0 0 0 / 0.05);
+}
+
+.dark {
+  --background: oklch(0.155 0.006 270);
+  --foreground: oklch(0.95 0.004 270);
+  --card: oklch(0.195 0.007 270);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0.008 270);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.25 0.008 270);
+  --secondary-foreground: oklch(0.93 0.004 270);
+  --muted: oklch(0.24 0.008 270);
+  --muted-foreground: oklch(0.68 0.01 270);
+  --accent: oklch(0.27 0.009 270);
+  --accent-foreground: oklch(0.95 0.004 270);
+  --destructive: oklch(0.65 0.2 25);
+  --success: oklch(0.7 0.15 155);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.13);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --shadow-soft: var(--shadow-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

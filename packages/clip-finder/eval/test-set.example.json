@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "proposedOn": "2026-11-30",
+  "note": "The format of the eval's test set, with placeholder links. Copy this file to local/eval/test-set.json (git-ignored) and list videos you have the rights to download and use. Aim for about 15 videos: English and PT-BR; interviews, solo talks, panels of 3+ people and lectures; 20 to 120 minutes each (PLAN.md §4). The real list is never committed.",
+  "videos": [
+    {
+      "id": "en-interview-example",
+      "url": "https://example.com/videos/en-interview",
+      "title": "A two-person interview",
+      "channel": "Example channel",
+      "language": "en",
+      "format": "interview",
+      "durationSec": 3600,
+      "why": "What this video tests, in one line: here, a classic two-person conversation."
+    },
+    {
+      "id": "pt-lecture-example",
+      "url": "https://example.com/videos/pt-lecture",
+      "title": "Uma aula de uma hora",
+      "channel": "Example channel",
+      "language": "pt",
+      "format": "lecture",
+      "durationSec": 3300,
+      "why": "A long single-speaker lecture in PT-BR, with few natural breaks."
+    }
+  ],
+  "backups": []
+}

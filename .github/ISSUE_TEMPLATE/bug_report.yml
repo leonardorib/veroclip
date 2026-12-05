@@ -1,0 +1,60 @@
+name: Bug report
+description: Something doesn't work as it should. (English or Portuguese is fine.)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! For a security problem, please use the Security tab ("Report a vulnerability") instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Import a 40-minute MP4 recorded on a phone
+        2. Press "Find clips"
+        3. ...
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: VeroClip version
+      description: Settings → About and licenses, or "built from source" with the commit.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Computer
+      description: Processor, memory and graphics card, if you know them. They matter for speed and video encoding problems.
+    validations:
+      required: false
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Please attach the file from Settings → "Export diagnostics" (drag it here). It contains the app's logs with your user name, file names, transcripts and API keys removed, and never any video.
+        Don't attach API keys, or videos you don't have the rights to share.
+    validations:
+      required: false

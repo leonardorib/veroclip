@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  electron-winstaller: false
+  esbuild: true
+  lfa-ponyfill: false
+  protobufjs: false
+patchedDependencies:
+  jassub@2.5.36: patches/jassub@2.5.36.patch

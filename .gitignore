@@ -1,0 +1,33 @@
+# Local test media (real videos, never committed)
+local/
+
+# Secrets and local settings
+.env
+.env.local
+.env.*.local
+.claude/settings.local.json
+.claude/worktrees/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Agent-visible artifacts (screenshots, renders, contact sheets, benchmarks)
+.artifacts/
+test-results/
+playwright-report/
+
+# Bundled native tools, fetched or built by scripts (ffmpeg, yt-dlp, JS runtime)
+apps/desktop/resources/bin/
+
+# CI caches inside the workspace (ffmpeg source and build, yt-dlp, speech models)
+.cache/

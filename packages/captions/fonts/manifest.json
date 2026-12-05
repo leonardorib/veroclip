@@ -1,0 +1,72 @@
+{
+  "description": "Caption fonts bundled with VeroClip (D-013). Static instances only: libass can't reliably pick instances of variable fonts. The font files are in `fontsDir` (nothing else is there, so it can be passed to libass as its fonts folder); license files sit next to this manifest. `family` is the name libass matches (name ID 1). Regenerate sha256 and src/font-metrics.gen.ts with `pnpm --filter @veroclip/captions fonts:metrics`.",
+  "fontsDir": "ttf",
+  "fonts": [
+    {
+      "id": "poppins-600",
+      "familyId": "poppins",
+      "family": "Poppins SemiBold",
+      "weight": 600,
+      "file": "Poppins-SemiBold.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/poppins/Poppins-SemiBold.ttf",
+      "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-Poppins.txt"
+    },
+    {
+      "id": "poppins-800",
+      "familyId": "poppins",
+      "family": "Poppins ExtraBold",
+      "weight": 800,
+      "file": "Poppins-ExtraBold.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/poppins/Poppins-ExtraBold.ttf",
+      "sha256": "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-Poppins.txt"
+    },
+    {
+      "id": "poppins-900",
+      "familyId": "poppins",
+      "family": "Poppins Black",
+      "weight": 900,
+      "file": "Poppins-Black.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/poppins/Poppins-Black.ttf",
+      "sha256": "d82aaaf98a9283f9a8edd24e51173337d8eaf09e25cd3d98831f8ec8461748a1",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-Poppins.txt"
+    },
+    {
+      "id": "anton-400",
+      "familyId": "anton",
+      "family": "Anton",
+      "weight": 400,
+      "file": "Anton-Regular.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/anton/Anton-Regular.ttf",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-Anton.txt"
+    },
+    {
+      "id": "archivo-black-400",
+      "familyId": "archivo-black",
+      "family": "Archivo Black",
+      "weight": 400,
+      "file": "ArchivoBlack-Regular.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+      "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-ArchivoBlack.txt"
+    },
+    {
+      "id": "bebas-neue-400",
+      "familyId": "bebas-neue",
+      "family": "Bebas Neue",
+      "weight": 400,
+      "file": "BebasNeue-Regular.ttf",
+      "source": "https://github.com/google/fonts/raw/5bb28733cec313b63fbd415b574b5ae35c8aa8b8/ofl/bebasneue/BebasNeue-Regular.ttf",
+      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL-BebasNeue.txt"
+    }
+  ]
+}
