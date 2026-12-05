@@ -1,8 +1,10 @@
 /**
  * Hardware encoder detection (PLAN.md §4, D-012): try each candidate with a tiny test
- * encode and keep the first that works. The result is cached per ffmpeg binary.
+ * encode and keep the first that works. The result is cached per ffmpeg binary, and
+ * detected again when an export finds the cached encoder broken (pipeline/media.ts).
  */
 import fs from 'node:fs'
+import { writeJsonAtomic } from '../storage/atomic'
 import { HARDWARE_CANDIDATES, h264EncoderArgs, type VideoEncoder } from './encoders'
 import { runFfmpeg } from './ffmpeg'
 
@@ -44,13 +46,29 @@ export async function testEncoder(
   }
 }
 
+/**
+ * The first of `candidates`, in order, that hasn't `failed` and passes `works` (a test
+ * encode), or null.
+ */
+export async function nextWorkingEncoder(
+  candidates: readonly VideoEncoder[],
+  failed: readonly VideoEncoder[],
+  works: (encoder: VideoEncoder) => Promise<boolean>,
+): Promise<VideoEncoder | null> {
+  for (const candidate of candidates) {
+    if (!failed.includes(candidate) && (await works(candidate))) return candidate
+  }
+  return null
+}
+
 export async function detectEncoder(
   ffmpeg: string,
   cacheFile: string | null,
   platform: NodeJS.Platform = process.platform,
+  options: { force?: boolean } = {},
 ): Promise<EncoderDetection> {
   const mtime = fs.statSync(ffmpeg).mtimeMs
-  if (cacheFile && fs.existsSync(cacheFile)) {
+  if (!options.force && cacheFile && fs.existsSync(cacheFile)) {
     try {
       const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8')) as EncoderDetection
       if (cached.ffmpeg === ffmpeg && cached.ffmpegMtimeMs === mtime && cached.encoder)
@@ -76,6 +94,6 @@ export async function detectEncoder(
     ffmpegMtimeMs: mtime,
     detectedAt: new Date().toISOString(),
   }
-  if (cacheFile) fs.writeFileSync(cacheFile, JSON.stringify(result, null, 2))
+  if (cacheFile) await writeJsonAtomic(cacheFile, result)
   return result
 }

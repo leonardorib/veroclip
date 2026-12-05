@@ -257,7 +257,12 @@ export interface ChannelOutputs {
   'app:openNotices': boolean
   'media:duration': number | null
   'transcription:estimate': TranscriptionEstimate
-  'system:encoder': { encoder: string | null; ffmpeg: 'bundled' | 'env' | 'path' | null }
+  'system:encoder': {
+    encoder: string | null
+    ffmpeg: 'bundled' | 'env' | 'path' | null
+    /** Why no encoder works (D-012), when that's the reason there's none. */
+    problem: Extract<ErrorCode, 'noEncoder' | 'mediaFeaturePackMissing'> | null
+  }
   'models:status': ModelsStatus
   'models:download': undefined
   'models:cancel': undefined

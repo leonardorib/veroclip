@@ -51,6 +51,10 @@ export const ERROR_CODES = [
   'speakerNeedsGraphics',
   /** Face analysis ran out of time (or stalled) on this computer: framing stays as it was. */
   'faceAnalysisTooSlow',
+  /** No H.264 encoder passes a test encode (D-012). */
+  'noEncoder',
+  /** Windows N edition without the Media Feature Pack: no Media Foundation, no h264_mf (D-012). */
+  'mediaFeaturePackMissing',
 ] as const
 export type ErrorCode = (typeof ERROR_CODES)[number]
 

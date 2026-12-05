@@ -498,7 +498,9 @@
     "sttSpendCap": "Your Groq account reached its monthly spending limit. Raise it on Groq’s website, or transcribe on this computer instead.",
     "sttDailyLimit": "Groq’s daily limit is reached. Try again tomorrow, add a card on Groq to raise it, or transcribe on this computer instead.",
     "speakerNeedsGraphics": "Speaker framing needs graphics acceleration, which isn’t available on this computer, so nothing changed. Use Everyone, or update your graphics driver and try again.",
-    "faceAnalysisTooSlow": "Finding faces took too long on this computer, so the framing didn’t change. You can still adjust it by hand."
+    "faceAnalysisTooSlow": "Finding faces took too long on this computer, so the framing didn’t change. You can still adjust it by hand.",
+    "noEncoder": "VeroClip couldn’t find a working video encoder on this computer, so it can’t export. Update your graphics driver, restart VeroClip and try again. If it keeps happening, export diagnostics from Settings and attach them to a bug report.",
+    "mediaFeaturePackMissing": "This edition of Windows (an “N” edition) comes without the Media Feature Pack, which VeroClip needs to export videos. In Windows Settings, search for “Optional features”, add a feature, and pick Media Feature Pack. Then restart your computer and try again."
   },
   "captions": {
     "templates": {

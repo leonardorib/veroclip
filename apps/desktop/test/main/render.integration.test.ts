@@ -14,7 +14,7 @@ import { runFfmpeg } from '../../src/main/media/ffmpeg'
 import { probeFile } from '../../src/main/media/probe'
 import { locateFfmpeg } from '../../src/main/media/tools'
 import { captionFontFiles } from '../../src/main/render/fonts'
-import { probeColor, renderClip } from '../../src/main/render/run'
+import { probeColor, RenderFailedError, renderClip } from '../../src/main/render/run'
 
 const binDir = path.resolve(
   import.meta.dirname,
@@ -193,6 +193,29 @@ describe.skipIf(!tools || process.platform !== 'darwin')('render with real ffmpe
     await expect(p).rejects.toThrow(/cancelled/)
     expect(fs.readdirSync(path.dirname(outFile))).toEqual([])
     expect(fs.existsSync(path.join(dir, 'jobs', 'render-cancel'))).toBe(false)
+  }, 30_000)
+
+  it('stops a render that makes no progress, as a failure the export retries, with no file left', async () => {
+    const probe = await probeFile(tools!.ffprobe, source)
+    const outFile = path.join(dir, 'stalled', 'clip.mp4')
+    const p = renderClip({
+      ffmpeg: tools!.ffmpeg,
+      source,
+      info: probe.info,
+      streams: { video: probe.videoStream, audio: probe.audioStream },
+      ranges: [[0, 6]],
+      layout: { aspect: '9:16', segments: [] },
+      quality: 'high',
+      encoder: encoder!,
+      outFile,
+      jobDir: path.join(dir, 'jobs', 'render-stalled'),
+      // Shorter than ffmpeg's first progress report, so the watchdog fires first.
+      stallSec: 0.05,
+    })
+    await expect(p).rejects.toBeInstanceOf(RenderFailedError)
+    await expect(p).rejects.toThrow(/no progress/)
+    expect(fs.readdirSync(path.dirname(outFile))).toEqual([])
+    expect(fs.existsSync(path.join(dir, 'jobs', 'render-stalled'))).toBe(false)
   }, 30_000)
 
   it('refuses to start when the disk is too full', async () => {

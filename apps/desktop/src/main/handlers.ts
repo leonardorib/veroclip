@@ -264,9 +264,11 @@ export function createHandlers(
     'system:encoder': async () => {
       try {
         const tools = await mediaTools(ctx)
-        return { encoder: tools.encoder, ffmpeg: tools.source }
-      } catch {
-        return { encoder: null, ffmpeg: null }
+        return { encoder: tools.encoder, ffmpeg: tools.source, problem: null }
+      } catch (err) {
+        const code = err instanceof AppError ? err.code : null
+        const problem = code === 'noEncoder' || code === 'mediaFeaturePackMissing' ? code : null
+        return { encoder: null, ffmpeg: null, problem }
       }
     },
     'models:status': () => models.status(),

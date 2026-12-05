@@ -217,8 +217,9 @@ In v1, an AI judge is the only mechanism for measuring clip quality. Every chang
 - **Encoder selection:** at first launch, detect a working hardware encoder with a tiny test encode: VideoToolbox (macOS), NVENC (Nvidia), QSV (Intel) or AMF (AMD).
   - **Fallback on Windows:** the Media Foundation encoder (`h264_mf`).
   - **On macOS,** VideoToolbox is always available.
+  - **When an export's encode fails, or stalls** (no progress for 2 minutes), the clip is rendered again with the next candidate that passes a test encode. If the failed encoder fails its test encode too, detection runs again, so later exports use the new one; a failure the test can't reproduce stays with that clip. Built 2026-12-05 (`render/fallback.ts`, `pipeline/media.ts`).
 - **Fallback quality:** benchmark the quality of `h264_mf` when it falls back to software encoding, and tune its bitrate (build step 3).
-- **Windows N editions** ship without Media Foundation until the Media Feature Pack is installed. Detect this and tell the user how to install it.
+- **Windows N editions** ship without Media Foundation until the Media Feature Pack is installed. Detect this and tell the user how to install it. Built: when no encoder works on Windows and `mfplat.dll` is missing, the export error and Settings → System say to add the Media Feature Pack from Windows' optional features.
 - **Compliance:**
   - Publish the exact ffmpeg source and our build script next to each release.
   - Show the LGPL notice and a link to the source in the app's About/Licenses screen.

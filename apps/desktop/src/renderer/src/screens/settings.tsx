@@ -1,3 +1,4 @@
+import type { ChannelOutputs } from '@shared/ipc'
 import {
   AI_PROVIDERS,
   baseUrlOf,
@@ -77,10 +78,10 @@ export function SettingsScreen() {
   const settings = useApp((s) => s.settings)
   const info = useApp((s) => s.info)
   const update = useApp((s) => s.updateSettings)
-  const [encoder, setEncoder] = useState<string | null>(null)
+  const [encoder, setEncoder] = useState<ChannelOutputs['system:encoder'] | null>(null)
   useEffect(() => {
     let alive = true
-    void call('system:encoder').then((r) => alive && setEncoder(r.encoder))
+    void call('system:encoder').then((r) => alive && setEncoder(r))
     return () => {
       alive = false
     }
@@ -263,9 +264,15 @@ export function SettingsScreen() {
 
       <Card icon={<Cpu className="size-5" />} title={t('settings.sections.system')}>
         <Field label={t('settings.system.encoder')}>
-          <p className="pt-2 text-sm text-muted-foreground" data-testid="encoder">
-            {encoder ?? t('settings.system.encoderUnknown')}
-          </p>
+          {encoder?.problem ? (
+            <p className="pt-2 text-sm text-destructive" data-testid="encoder-problem">
+              {t(`errors.${encoder.problem}`)}
+            </p>
+          ) : (
+            <p className="pt-2 text-sm text-muted-foreground" data-testid="encoder">
+              {encoder?.encoder ?? t('settings.system.encoderUnknown')}
+            </p>
+          )}
         </Field>
         <Field label={t('settings.system.models')}>
           <div className="pt-1">

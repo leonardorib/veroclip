@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { AppError } from '@shared/errors'
-import { runFfmpeg } from '../media/ffmpeg'
+import { FfmpegStalledError, runFfmpeg } from '../media/ffmpeg'
 import { CancelledError, ProcessError, runProcess } from '../media/process'
 import { withFsRetry } from '../storage/atomic'
 import {
@@ -20,6 +20,23 @@ import {
 /** Free space kept on top of the estimated output size. */
 const DISK_MARGIN_BYTES = 200 * 1024 * 1024
 
+/**
+ * A render stops when ffmpeg's output time hasn't advanced for this long. Even the
+ * software encoder on a weak laptop advances every few seconds; a hung encoder never does.
+ */
+export const RENDER_STALL_SEC = 120
+
+/**
+ * ffmpeg failed or stalled during the render, so the encoder may be to blame:
+ * render/project.ts tries another one. Shown to the user as a generic error.
+ */
+export class RenderFailedError extends AppError {
+  constructor(detail: string) {
+    super('generic', detail)
+    this.name = 'RenderFailedError'
+  }
+}
+
 export interface RenderClipOptions extends Omit<RenderInput, 'output'> {
   ffmpeg: string
   /** Final file path (absolute). Written as a hidden temporary file, renamed at the end. */
@@ -31,6 +48,8 @@ export interface RenderClipOptions extends Omit<RenderInput, 'output'> {
   onProgress?(fraction: number): void
   /** Overrides the free-space query (tests). */
   freeBytes?(dir: string): Promise<number>
+  /** Overrides RENDER_STALL_SEC (tests). */
+  stallSec?: number
 }
 
 export interface RenderResult {
@@ -76,12 +95,15 @@ export async function renderClip(o: RenderClipOptions): Promise<RenderResult> {
       signal: o.signal,
       durationSec: plan.durationSec,
       onProgress: (f) => o.onProgress?.(f),
+      stallSec: o.stallSec ?? RENDER_STALL_SEC,
     })
     await withFsRetry(() => fs.promises.rename(tmp, o.outFile))
   } catch (err) {
     await fs.promises.rm(tmp, { force: true }).catch(() => {})
     if (err instanceof AppError || err instanceof CancelledError) throw err
-    if (err instanceof ProcessError) throw new AppError('generic', `render failed: ${err.message}`)
+    if (err instanceof ProcessError || err instanceof FfmpegStalledError) {
+      throw new RenderFailedError(`render failed: ${err.message}`)
+    }
     throw err
   } finally {
     await fs.promises.rm(o.jobDir, { recursive: true, force: true }).catch(() => {})

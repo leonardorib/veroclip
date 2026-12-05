@@ -18,8 +18,9 @@ import {
 import { app } from 'electron'
 import type { MainContext } from '../context'
 import { probeFile } from '../media/probe'
-import { mediaTools } from '../pipeline/media'
+import { fallbackEncoder, mediaTools } from '../pipeline/media'
 import { PROJECT_FILES } from '../storage/project-files'
+import { renderWithFallback } from './fallback'
 import { captionFontFiles, captionFontsDir } from './fonts'
 import { QUALITY_SCALES, type QualityId } from './plan'
 import { probeColor, type RenderResult, renderClip } from './run'
@@ -90,27 +91,36 @@ export async function renderProjectClip(
     PROJECT_FILES.jobsDir,
     `render-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
   )
-  const result = await renderClip({
-    ffmpeg: tools.ffmpeg,
-    source,
-    info: probe.info,
-    streams: { video: probe.videoStream, audio: probe.audioStream },
-    videoStartSec: probe.videoStartSec,
-    ranges,
-    layout: o.layout,
-    quality: o.quality,
+  // When the encoder fails or hangs on this clip, it's tried again with another (D-012).
+  const { result, encoder } = await renderWithFallback({
     encoder: tools.encoder,
-    captions,
-    color,
-    outFile: o.outFile,
-    jobDir,
     signal: o.signal,
-    onProgress: o.onProgress,
+    render: (encoder) =>
+      renderClip({
+        ffmpeg: tools.ffmpeg,
+        source,
+        info: probe.info,
+        streams: { video: probe.videoStream, audio: probe.audioStream },
+        videoStartSec: probe.videoStartSec,
+        ranges,
+        layout: o.layout,
+        quality: o.quality,
+        encoder,
+        captions,
+        color,
+        outFile: o.outFile,
+        jobDir,
+        signal: o.signal,
+        onProgress: o.onProgress,
+      }),
+    fallback: (failed) => fallbackEncoder(ctx, failed),
+    onRetry: (failed, next, err) =>
+      ctx.log.warn('render failed; trying another encoder', { failed, next }, err),
   })
   ctx.log.info('rendered a clip', {
     durationSec: result.durationSec,
     elapsedSec: result.elapsedSec,
-    encoder: tools.encoder,
+    encoder,
     size: `${result.plan.size.width}x${result.plan.size.height}`,
     pieces: result.plan.pieces.length,
     ranges: ranges.length,
