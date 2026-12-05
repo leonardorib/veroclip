@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
-import { invoke, launchApp, navigate } from './launch'
+import { APP_DIR, bridge, invoke, launchApp, navigate } from './launch'
 
 test('starts, walks through first run, and shows the library (EN)', async () => {
   const app = await launchApp({ osLocale: 'en-US' })
@@ -174,6 +174,31 @@ test("Settings keep each AI provider's model and base URL apart", async () => {
     }
     expect(settings.value.ai.models).toEqual({ ollama: 'qwen3.5:9b' })
     expect(settings.value.ai.baseUrls).toEqual({ openai: 'https://proxy.example/v1' })
+  } finally {
+    await app.close()
+  }
+})
+
+test('About and licenses opens the file with every license text, or says it is missing', async () => {
+  // A development build has the file only after `node scripts/notices.mjs` (pnpm package).
+  const present = fs.existsSync(path.join(APP_DIR, 'out', 'notices', 'THIRD_PARTY_NOTICES.txt'))
+  const app = await launchApp({ osLocale: 'en-US' })
+  try {
+    const { page } = app
+    await invoke(page, 'settings:update', { firstRunDone: true })
+    await navigate(page, '/settings')
+    await page.getByTestId('open-licenses').click()
+    await expect(page.getByText('FFmpeg', { exact: true })).toBeVisible()
+    await page.getByTestId('open-notices').click()
+    const missing = page.getByText('Couldn’t find the file with the license texts', {
+      exact: false,
+    })
+    if (present) {
+      expect(await bridge(page, 'app:openNotices')).toBe(true)
+      await expect(missing).toHaveCount(0)
+    } else {
+      await expect(missing).toBeVisible()
+    }
   } finally {
     await app.close()
   }

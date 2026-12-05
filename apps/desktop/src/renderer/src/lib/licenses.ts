@@ -140,8 +140,8 @@ export const LICENSES: LicenseEntry[] = [
     onDemand: true,
   },
   {
-    name: 'Brotli, mimalloc, Emscripten runtime (in JASSUB)',
-    license: 'MIT',
+    name: 'Brotli, mimalloc, Emscripten runtime and libc (in JASSUB)',
+    license: 'MIT / Apache-2.0 WITH LLVM-exception',
     url: 'https://github.com/ThaUnknown/jassub',
     use: 'captions',
   },

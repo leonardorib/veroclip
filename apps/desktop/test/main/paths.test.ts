@@ -20,6 +20,7 @@ describe('resolveAppPaths', () => {
     expect(p.projectsRoot).toBe('/Users/joão/Library/Application Support/VeroClip/Projects')
     expect(p.dbFile).toBe('/Users/joão/Library/Application Support/VeroClip/veroclip.db')
     expect(p.binDir).toBe('/repo/apps/desktop/resources/bin/darwin-arm64')
+    expect(p.noticesFile).toBe('/repo/apps/desktop/out/notices/THIRD_PARTY_NOTICES.txt')
   })
   it('uses local (not roaming) app data on Windows, with accents and spaces', () => {
     const p = resolveAppPaths({
@@ -35,6 +36,9 @@ describe('resolveAppPaths', () => {
     expect(p.projectsRoot).toBe('C:\\Users\\João\\AppData\\Local\\VeroClip\\Projects')
     expect(p.modelsRoot).toBe('C:\\Users\\João\\AppData\\Local\\VeroClip\\Models')
     expect(p.binDir).toBe('C:\\Users\\João\\AppData\\Local\\Programs\\VeroClip\\resources\\bin')
+    expect(p.noticesFile).toBe(
+      'C:\\Users\\João\\AppData\\Local\\Programs\\VeroClip\\resources\\THIRD_PARTY_NOTICES.txt',
+    )
   })
   it('honors VEROCLIP_DATA_DIR', () => {
     const p = resolveAppPaths({

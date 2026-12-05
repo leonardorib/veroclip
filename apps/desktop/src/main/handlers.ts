@@ -81,6 +81,12 @@ export function createHandlers(
       isTest: ctx.isTest,
       defaultExportFolder: path.join(app.getPath('videos'), 'VeroClip'),
     }),
+    'app:openNotices': async () => {
+      const file = ctx.paths.noticesFile
+      if (!fs.existsSync(file)) return false
+      // Tests check the file is there without opening an editor on the machine.
+      return ctx.isTest || (await shell.openPath(file)) === ''
+    },
     'settings:get': () => ctx.settings.get(),
     'settings:update': async (patch) => {
       const next = await ctx.settings.update(patch)

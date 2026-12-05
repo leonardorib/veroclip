@@ -399,6 +399,8 @@
       "intro": "O VeroClip é software livre e de código aberto, sob a GNU AGPL 3.0 ou posterior. Ele é feito com outros softwares de código aberto, e cada componente mantém a própria licença.",
       "ffmpegNotice": "O VeroClip executa o FFmpeg como um programa separado, compilado sem partes GPL ou não livres e licenciado sob a LGPL. Você pode obter o código-fonte exato do FFmpeg e nosso script de compilação na página de versões do VeroClip, ou o código do FFmpeg em ffmpeg.org.",
       "ffmpegSource": "Código-fonte do FFmpeg",
+      "notices": "Abrir todos os textos de licença",
+      "noticesMissing": "Não foi possível encontrar o arquivo com os textos de licença (THIRD_PARTY_NOTICES.txt). Reinstalar o VeroClip o restaura.",
       "uses": {
         "video": "Vídeo",
         "captions": "Legendas",

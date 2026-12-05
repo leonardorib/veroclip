@@ -1,5 +1,6 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, FileText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -10,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { call } from '@/lib/api'
 import { FFMPEG_SOURCE_URL, LICENSES, type LicenseEntry } from '@/lib/licenses'
 
 function LicenseList({ entries, testId }: { entries: LicenseEntry[]; testId?: string }) {
@@ -39,9 +41,15 @@ function LicenseList({ entries, testId }: { entries: LicenseEntry[]; testId?: st
   )
 }
 
+/** Opens THIRD_PARTY_NOTICES.txt, every license text, which ships next to the app. */
+async function openNotices(missing: string): Promise<void> {
+  if (!(await call('app:openNotices'))) toast.error(missing)
+}
+
 /**
  * About and Licenses (D-012: the LGPL notice and a link to FFmpeg's source). Components
- * downloaded on demand (D-028: link import's yt-dlp and Deno) are listed apart.
+ * downloaded on demand (D-028: link import's yt-dlp and Deno) are listed apart; the full
+ * license texts open from a file.
  */
 export function LicensesDialog() {
   const { t } = useTranslation()
@@ -78,6 +86,15 @@ export function LicensesDialog() {
             <LicenseList entries={LICENSES.filter((l) => l.onDemand)} testId="licenses-on-demand" />
           </div>
         </ScrollArea>
+        <Button
+          variant="outline"
+          size="sm"
+          data-testid="open-notices"
+          onClick={() => void openNotices(t('settings.licenses.noticesMissing'))}
+        >
+          <FileText />
+          {t('settings.licenses.notices')}
+        </Button>
       </DialogContent>
     </Dialog>
   )

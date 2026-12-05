@@ -20,6 +20,8 @@ export interface AppPaths {
   tmpRoot: string
   dbFile: string
   binDir: string
+  /** Every third-party license text (scripts/notices.mjs): next to the app when packaged. */
+  noticesFile: string
 }
 
 export interface PathInputs {
@@ -69,6 +71,9 @@ export function resolveAppPaths(i: PathInputs): AppPaths {
     tmpRoot: p.join(dataRoot, 'Temp'),
     dbFile: p.join(dataRoot, 'veroclip.db'),
     binDir,
+    noticesFile: i.isPackaged
+      ? p.join(i.resourcesPath, 'THIRD_PARTY_NOTICES.txt')
+      : p.join(i.appPath, 'out', 'notices', 'THIRD_PARTY_NOTICES.txt'),
   }
 }
 

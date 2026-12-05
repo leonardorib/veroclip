@@ -182,6 +182,8 @@ export const channels = {
   'stt:clearKey': None,
   /** Sends 10 s of silence (billed as 10 s) to check the key and read the plan's limit. */
   'stt:test': None,
+  /** Opens THIRD_PARTY_NOTICES.txt in the system's text viewer. */
+  'app:openNotices': None,
   'app:openExternal': z.object({
     link: z.enum(Object.keys(EXTERNAL_LINKS) as [ExternalLink, ...ExternalLink[]]),
   }),
@@ -251,6 +253,8 @@ export interface ChannelOutputs {
   'stt:clearKey': undefined
   'stt:test': SttKeyStatus
   'app:openExternal': undefined
+  /** False when the file isn't there (a development build that wasn't packaged). */
+  'app:openNotices': boolean
   'media:duration': number | null
   'transcription:estimate': TranscriptionEstimate
   'system:encoder': { encoder: string | null; ffmpeg: 'bundled' | 'env' | 'path' | null }

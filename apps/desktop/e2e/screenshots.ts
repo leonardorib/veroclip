@@ -175,6 +175,15 @@ const SCREENS: {
       await invoke(page, 'settings:update', { transcription: { engine: 'groq' } })
     },
   },
+  {
+    name: 'settings-licenses',
+    path: '/settings',
+    seeded: true,
+    prepare: async (page) => {
+      await page.getByTestId('open-licenses').click()
+      await page.getByTestId('open-notices').waitFor()
+    },
+  },
   // D-028: the add-on installed (a fake copy on disk; the card hears of it as after a download).
   {
     name: 'settings-link-installed',
