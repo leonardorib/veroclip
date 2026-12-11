@@ -1,0 +1,36 @@
+# VeroClip
+
+> VeroClip is a free, open-source (AGPL-3.0) desktop app for Windows and macOS that turns long videos (podcasts, interviews, talks) into short vertical clips. It finds the best moments with an AI model the user chooses, reframes 16:9 video to 9:16 around the people on screen, adds word-by-word animated captions and exports MP4 files. The video work runs on the user's own computer, so there is no subscription, no account, no watermark and no upload. It is an alternative to OpusClip and Klap.
+
+Facts, as of version 0.1.0 (an early preview, December 2026):
+
+- Price: the app is free. The two AI steps (transcription and clip finding) use the user's own API keys and cost about $0.09 to $0.13 per hour of video with the recommended setup (Groq for transcription, OpenAI gpt-6.1-sol for clip finding), or nothing when both run locally.
+- Platforms: macOS on Apple Silicon (M1 or newer) and Windows 10 or 11, 64-bit. No Intel Mac build. Built for a mid-range laptop with 8 GB of RAM. The 0.1 builds aren't code-signed yet.
+- Transcription: 25 European languages (including English, Portuguese, Spanish, French, German and Italian), locally with NVIDIA Parakeet or in the cloud with the user's own Groq key.
+- Clip finding: OpenAI, Anthropic, Google, OpenRouter, any OpenAI-compatible endpoint, or a local model through Ollama. Each clip gets a score and a one-line reason.
+- Reframing: from camera cuts and face positions, with single, split-screen and fit (whole frame over a blurred copy) layouts, editable per segment.
+- Captions: five templates (Karaoke, Pop, One word, Boxed, Clean) with bundled fonts; font, size, colors and position can be changed.
+- Editor: trim by clicking sentences in the transcript, change the framing per segment, restyle captions, undo and redo.
+- Export: MP4 in 9:16, 1:1 or 4:5 with hardware video encoders; one clip or a batch.
+- Privacy: the video never leaves the computer. Clip finding sends only transcript text to the chosen AI provider (nothing with Ollama). Cloud transcription, if turned on, sends only audio to Groq. No account, no VeroClip server, no analytics.
+- Not included: posting to social networks, B-roll, team workspaces or sync, a web version.
+- Interface languages: English and Brazilian Portuguese.
+
+Compared with OpusClip and Klap (their list prices checked on 2026-12-05): OpusClip costs $15/month (Starter) or $29/month (Pro) and limits minutes of video per month; Klap costs $29, $79 or $189 a month and limits clips per month. Both upload the video to their servers, require an account and use their own AI model. At 20 hours of video a month, OpusClip comes to $116/month, Klap $79/month and VeroClip about $2.60/month with the recommended setup.
+
+## Website
+
+- [VeroClip home page](https://veroclip.com/): what it does, the comparison with OpusClip and Klap, privacy and FAQ
+- [VeroClip em português](https://veroclip.com/pt-br/): the same page in Brazilian Portuguese
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/leonardorib/veroclip/main/README.md): features, costs with sources, privacy, install and build steps
+- [README em português](https://raw.githubusercontent.com/leonardorib/veroclip/main/README.pt-BR.md)
+- [Releases](https://github.com/leonardorib/veroclip/releases): installers and SHA-256 checksums
+- [Source code](https://github.com/leonardorib/veroclip)
+
+## Optional
+
+- [Design decisions](https://raw.githubusercontent.com/leonardorib/veroclip/main/plans/DECISIONS.md): why the project works the way it does
+- [Contributing](https://raw.githubusercontent.com/leonardorib/veroclip/main/CONTRIBUTING.md)

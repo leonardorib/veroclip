@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><title>A made-up podcast set: two people with headphones and microphones at a table</title>
+  <!--
+    A made-up podcast set: two people at a table, the wide camera's view. The site's demos
+    crop and zoom this one drawing; site.css holds the crop positions, so moving a person
+    here means updating those numbers too.
+  -->
+  <defs>
+    <radialGradient id="wall" cx="0.5" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#40362d"/>
+      <stop offset="1" stop-color="#1b1713"/>
+    </radialGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="190" r="560">
+      <stop offset="0" stop-color="#ffd59a" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#ffd59a" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffd59a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+    <g id="mic">
+      <rect x="-24" y="-66" width="48" height="132" rx="24" fill="#1a1918"/>
+      <rect x="-18" y="-58" width="36" height="64" rx="18" fill="#2e2b28"/>
+      <path d="M-18 -40h36M-18 -26h36M-18 -12h36" stroke="#1a1918" stroke-width="3"/>
+    </g>
+    <g id="phones">
+      <path d="M-72 -6C-72 -118 72 -118 72 -6" fill="none" stroke="#141211" stroke-width="14" stroke-linecap="round"/>
+      <rect x="-88" y="-24" width="32" height="68" rx="14" fill="#141211"/>
+      <rect x="56" y="-24" width="32" height="68" rx="14" fill="#141211"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+
+  <!-- Slatted wall panel between the two people -->
+  <rect x="588" y="48" width="424" height="640" rx="6" fill="#241d18"/>
+  <g fill="#4a3a2d">
+    <rect x="602" y="60" width="14" height="628"/><rect x="628" y="60" width="14" height="628"/>
+    <rect x="654" y="60" width="14" height="628"/><rect x="680" y="60" width="14" height="628"/>
+    <rect x="706" y="60" width="14" height="628"/><rect x="732" y="60" width="14" height="628"/>
+    <rect x="758" y="60" width="14" height="628"/><rect x="784" y="60" width="14" height="628"/>
+    <rect x="810" y="60" width="14" height="628"/><rect x="836" y="60" width="14" height="628"/>
+    <rect x="862" y="60" width="14" height="628"/><rect x="888" y="60" width="14" height="628"/>
+    <rect x="914" y="60" width="14" height="628"/><rect x="940" y="60" width="14" height="628"/>
+    <rect x="966" y="60" width="14" height="628"/><rect x="992" y="60" width="14" height="628"/>
+  </g>
+
+  <!-- Pendant lamp -->
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <path d="M800 0v112" stroke="#14110f" stroke-width="4"/>
+  <path d="M742 172 760 110h80l18 62Z" fill="#d8c6a2"/>
+  <ellipse cx="800" cy="174" rx="56" ry="8" fill="#fff0cf"/>
+
+  <!-- Plant, left -->
+  <g fill="#4f6b45">
+    <ellipse cx="226" cy="470" rx="26" ry="92" transform="rotate(-24 226 470)"/>
+    <ellipse cx="300" cy="452" rx="26" ry="100" transform="rotate(20 300 452)"/>
+    <ellipse cx="196" cy="530" rx="22" ry="72" transform="rotate(-56 196 530)"/>
+  </g>
+  <g fill="#62804f">
+    <ellipse cx="264" cy="430" rx="22" ry="112"/>
+    <ellipse cx="334" cy="532" rx="22" ry="70" transform="rotate(52 334 532)"/>
+  </g>
+  <path d="M200 598h132l-12 92H212Z" fill="#a8734d"/>
+
+  <!-- Shelf, right -->
+  <g>
+    <rect x="1252" y="300" width="268" height="12" fill="#5c4634"/>
+    <rect x="1262" y="214" width="22" height="86" fill="#c9a66b"/>
+    <rect x="1286" y="200" width="18" height="100" fill="#6d7f9a"/>
+    <rect x="1306" y="222" width="26" height="78" fill="#d9cbb0"/>
+    <rect x="1334" y="206" width="20" height="94" fill="#4e5d4a"/>
+    <rect x="1372" y="214" width="20" height="90" fill="#8a6f5a" transform="rotate(14 1382 300)"/>
+    <ellipse cx="1462" cy="270" rx="26" ry="30" fill="#c7b9a0"/>
+    <rect x="1452" y="228" width="20" height="16" fill="#c7b9a0"/>
+    <rect x="1252" y="470" width="268" height="12" fill="#5c4634"/>
+    <rect x="1290" y="392" width="24" height="78" fill="#7d8f80"/>
+    <rect x="1316" y="380" width="18" height="90" fill="#d0b48a"/>
+    <rect x="1336" y="400" width="30" height="70" fill="#5f6f8c"/>
+    <path d="M1420 470h52l-6-44h-40Z" fill="#a8734d"/>
+    <ellipse cx="1446" cy="414" rx="30" ry="22" fill="#4f6b45"/>
+  </g>
+
+  <!-- Person A, left: beard, short hair, sage shirt -->
+  <path d="M318 900 322 572C326 508 368 470 432 462H528C592 470 634 508 638 572L642 900Z" fill="#7c9a6b"/>
+  <rect x="452" y="384" width="56" height="92" rx="10" fill="#7a4e33"/>
+  <path d="M444 462Q480 506 516 462Z" fill="#7a4e33"/>
+  <ellipse cx="480" cy="330" rx="66" ry="78" fill="#8d5b3c"/>
+  <path d="M414 322C410 262 444 244 480 244C518 244 550 262 546 322C538 296 516 284 480 284C446 284 422 298 414 322Z" fill="#1d1814"/>
+  <path d="M422 348C428 400 456 416 480 416C506 416 534 400 538 348C524 380 506 392 480 392C456 392 436 380 422 348Z" fill="#1d1814"/>
+  <ellipse cx="494" cy="330" rx="6" ry="7" fill="#1a1411"/>
+  <ellipse cx="530" cy="330" rx="6" ry="7" fill="#1a1411"/>
+  <use href="#phones" x="480" y="330"/>
+
+  <!-- Person B, right: hair in a bun, blue sweater -->
+  <circle cx="1120" cy="228" r="30" fill="#3a2418"/>
+  <path d="M1048 330C1044 258 1086 240 1120 240C1154 240 1196 258 1192 330L1196 404C1178 416 1160 408 1152 392H1088C1080 408 1062 416 1044 404Z" fill="#3a2418"/>
+  <path d="M958 900 962 572C966 508 1008 470 1072 462H1168C1232 470 1274 508 1278 572L1282 900Z" fill="#4e6496"/>
+  <rect x="1092" y="384" width="56" height="92" rx="10" fill="#cf9c76"/>
+  <path d="M1084 462Q1120 500 1156 462Z" fill="#cf9c76"/>
+  <ellipse cx="1120" cy="330" rx="64" ry="76" fill="#e2b48e"/>
+  <path d="M1056 320C1052 262 1090 248 1120 248C1150 248 1188 262 1184 320C1170 290 1150 280 1126 282C1100 284 1074 296 1056 320Z" fill="#3a2418"/>
+  <ellipse cx="1070" cy="330" rx="6" ry="7" fill="#2a1a12"/>
+  <ellipse cx="1106" cy="330" rx="6" ry="7" fill="#2a1a12"/>
+  <use href="#phones" x="1120" y="330"/>
+
+  <!-- Microphones on arms -->
+  <path d="M667 680 650 524 612 476" fill="none" stroke="#121110" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#mic" transform="translate(600 420) rotate(-12)"/>
+  <path d="M933 680 950 524 988 476" fill="none" stroke="#121110" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#mic" transform="translate(1000 420) rotate(12)"/>
+
+  <!-- Table -->
+  <rect y="684" width="1600" height="34" fill="#6b513d"/>
+  <rect y="684" width="1600" height="3" fill="#8a6a50"/>
+  <rect y="718" width="1600" height="182" fill="#3b2d23"/>
+  <rect x="640" y="674" width="54" height="12" rx="4" fill="#121110"/>
+  <rect x="906" y="674" width="54" height="12" rx="4" fill="#121110"/>
+  <rect x="344" y="628" width="46" height="58" rx="7" fill="#e8ddc9"/>
+  <path d="M390 642h10a12 12 0 0 1 0 24h-10" fill="none" stroke="#e8ddc9" stroke-width="7"/>
+  <rect x="1218" y="616" width="36" height="70" rx="4" fill="#a9c2cc" fill-opacity="0.5"/>
+  <rect x="1218" y="644" width="36" height="42" rx="4" fill="#a9c2cc" fill-opacity="0.45"/>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

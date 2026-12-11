@@ -691,3 +691,36 @@ IDs are never reused, so some numbers are missing.
   - **Keep the bilingual privacy section.** Two languages in one file, and the rest of the README only in English.
   - **Translate every root document.** More to keep in step, for documents read mostly by contributors.
 - **Consequences:** PLAN.md (build order, step 6) and CLAUDE.md changed.
+
+## D-037 · A website: plain files on GitHub Pages
+
+- **Date:** 2026-12-10
+- **Status:** Partially superseded by D-038 (hosting: Cloudflare at veroclip.com instead of GitHub Pages); everything else stands.
+- **Context:** The README was the only page about VeroClip. People looking for a free OpusClip alternative search for one, and more and more ask an AI assistant, so the project needs a page that search engines and language models can read, that works on a phone, and that holds the comparison with OpusClip and Klap. D-027 rules out a server of ours.
+- **Decision:**
+  - One landing page in English and Brazilian Portuguese (D-006), in `apps/website`: hand-written HTML and CSS with a little JavaScript for the demos, no framework and no build step. It works without JavaScript.
+  - Hosted on GitHub Pages, published by `.github/workflows/pages.yml` when the owner pushes. Its address starts as `https://leonardorib.github.io/veroclip/`.
+  - Like the app, the site collects nothing: no cookies, no analytics, and it loads nothing from other sites (fonts are self-hosted).
+  - The demos are drawings cropped with CSS from one made-up scene, and they show only what the app does: camera-cut reframing, the five caption templates, trimming by sentence.
+  - Prices of other products carry the date they were checked and a link to the source, as in the README; a test keeps the site's numbers equal to the README's.
+- **Alternatives:**
+  - **A site framework (Astro, Next.js).** Easier to grow into many pages, but a build step and dependencies for what is one page in two languages.
+  - **The GitHub README only.** No control over the title and description search engines show, no structured data, no Portuguese landing page.
+  - **A hosting service with analytics.** Would contradict "nothing leaves your computer" for a privacy-first project.
+- **Consequences:** PLAN.md §3 (repository layout) and §6 (Website) changed. Each release updates the site's download links (a test fails until it does). Moving to a custom domain means changing the address in the pages, `sitemap.xml`, `robots.txt`, `llms.txt` and the site's test; on a domain of its own, `robots.txt` and `llms.txt` sit at the root where crawlers look for them.
+
+## D-038 · The website on Cloudflare, at veroclip.com
+
+- **Date:** 2026-12-11
+- **Status:** Accepted (owner's call, 2026-12-11)
+- **Supersedes:** D-037 in part: where the site is hosted and its address
+- **Context:** The project has the domain veroclip.com, and its DNS is on Cloudflare. D-037 put the site on GitHub Pages at a github.io address, which names the GitHub account and keeps `robots.txt` and `llms.txt` away from the domain's root, where crawlers look for them.
+- **Decision:**
+  - The site lives at `https://veroclip.com/`, served by Cloudflare as a Worker with static assets only (`apps/website/wrangler.jsonc`): no code of its own, nothing that stores or receives data, so still no server of ours (D-027).
+  - `.github/workflows/website.yml` runs the site's tests, then deploys with a pinned `wrangler` (run only in that job, with its telemetry off) when the owner pushes. The custom domain is declared in the config; there's no workers.dev copy.
+  - Cloudflare features that would break the site's promise of no cookies, no analytics and nothing loaded from other sites stay off: Bot Fight Mode (it sets a cookie) and Web Analytics (it adds a script).
+- **Alternatives:**
+  - **GitHub Pages with the custom domain.** No second service, but the root domain needs records pointing at GitHub, Cloudflare's proxy off, and GitHub's certificate to be issued; and no control over the domain's redirects next to the site.
+  - **Cloudflare Pages.** Works the same for a static site, but Cloudflare points new projects to Workers with static assets.
+  - **Cloudflare's Git integration** (Cloudflare builds on each push). No secrets in GitHub, but the deploy wouldn't wait for the site's tests.
+- **Consequences:** PLAN.md §6 (Website) changed. The repository needs two secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `www.veroclip.com` redirects to `veroclip.com` through a Cloudflare redirect rule, set in the dashboard.

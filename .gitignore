@@ -31,3 +31,6 @@ apps/desktop/resources/bin/
 
 # CI caches inside the workspace (ffmpeg source and build, yt-dlp, speech models)
 .cache/
+
+# Wrangler state from running the website locally
+.wrangler/

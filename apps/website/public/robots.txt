@@ -1,0 +1,5 @@
+# Everyone, people and crawlers alike, is welcome to read this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://veroclip.com/sitemap.xml

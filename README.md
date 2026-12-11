@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://veroclip.com/"><strong>veroclip.com</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/price-free-2ea44f" alt="Price: free">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0">
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-555" alt="Platforms: Windows and macOS">
@@ -152,6 +156,7 @@ Other commands:
 | Path | What |
 |---|---|
 | `apps/desktop` | The Electron app: main process (pipeline, storage, ffmpeg, transcription), preload bridge, React UI |
+| `apps/website` | The website, [veroclip.com](https://veroclip.com/): plain HTML and CSS in English and Portuguese |
 | `packages/core` | Shared types and pure logic: time mapping, crop math, the layout planner |
 | `packages/clip-finder` | The clip-finding prompt, post-processing, model presets and the quality eval |
 | `packages/captions` | Caption templates, the ASS subtitle generator and the bundled fonts |

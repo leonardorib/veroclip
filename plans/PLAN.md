@@ -56,6 +56,7 @@ One monorepo, using pnpm workspaces:
 - `packages/clip-finder`: the clip-finding module. It's platform-neutral: no Node, Electron or DOM APIs. It also holds the versioned prompt and the eval command (D-018), which runs only on developer machines.
 - `packages/captions`: caption templates as data, the ASS generator and the bundled fonts (D-013).
 - `packages/i18n`: the EN and PT-BR strings (D-019).
+- `apps/website`: the project's website, plain HTML and CSS (D-037).
 
 ### Tooling and libraries (D-019)
 
@@ -317,6 +318,15 @@ VeroClip is free and open source (D-027). Its code is licensed under the AGPL-3.
   - It installs on quit, or when the user clicks "Restart to update". It never interrupts a running export.
 - **Release notes:** short and user-facing, in EN and PT-BR. They're shown in the update dialog and on the GitHub release.
 - **Schedule:** none fixed. Feature releases ship when ready, and patch releases whenever needed.
+
+### Website (D-037, D-038)
+
+- **One page in EN and PT-BR** (`apps/website/public`): what VeroClip does, how it works, the editor, the comparison with OpusClip and Klap, what leaves the computer, and an FAQ. It's the place to point people to; the README stays the reference for contributors.
+- **Plain files, no build step,** at `https://veroclip.com/`: a Cloudflare Worker with static assets only (`apps/website/wrangler.jsonc`, D-038). `.github/workflows/website.yml` runs the site's tests and deploys when the owner pushes a change to the site, the README or the app's version. `www` redirects to the bare domain.
+- **Collects nothing:** no cookies, no analytics, nothing loaded from other sites. Cloudflare's Bot Fight Mode and Web Analytics stay off for the domain, since they'd add a cookie and a script (D-038).
+- **Readable by search engines and AI assistants:** each page has its title, description, canonical and language links, Open Graph images, and JSON-LD (the app, the source code and the FAQ); `sitemap.xml`, `robots.txt` and `llms.txt` (a Markdown summary for language models) sit next to the pages.
+- **Stays true:** the demos show only what the app does; competitor prices are dated and sourced. `apps/website/test/site.test.ts` checks links, the download version, the FAQ's structured copy, that both languages match, and the costs against the README.
+- **Each release** updates the download links and `softwareVersion` in both pages.
 
 ## 7. Cross-platform considerations
 

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeroClip: alternativa gratuita e de código aberto ao OpusClip</title>
+<meta name="description" content="O VeroClip transforma podcasts, entrevistas e palestras em cortes verticais, com busca de cortes por IA, reenquadramento automático e legendas palavra por palavra. Gratuito para Windows e macOS, e o seu vídeo nunca é enviado.">
+<link rel="canonical" href="https://veroclip.com/pt-br/">
+<link rel="alternate" hreflang="en" href="https://veroclip.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://veroclip.com/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://veroclip.com/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-black-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VeroClip">
+<meta property="og:title" content="VeroClip: alternativa gratuita e de código aberto ao OpusClip">
+<meta property="og:description" content="Transforme vídeos longos em cortes verticais, com busca de cortes por IA, reenquadramento automático e legendas palavra por palavra. Gratuito, de código aberto e roda no seu próprio computador.">
+<meta property="og:url" content="https://veroclip.com/pt-br/">
+<meta property="og:image" content="https://veroclip.com/og-pt-br.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VeroClip: cortes curtos de vídeos longos, feitos no seu próprio computador.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://veroclip.com/pt-br/#website",
+      "url": "https://veroclip.com/pt-br/",
+      "name": "VeroClip",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://veroclip.com/#app",
+      "name": "VeroClip",
+      "url": "https://veroclip.com/pt-br/",
+      "description": "Um app de desktop gratuito e de código aberto que transforma vídeos longos (podcasts, entrevistas, palestras) em cortes verticais curtos: busca de cortes por IA, reenquadramento de 16:9 para 9:16 em torno das pessoas na tela, legendas animadas palavra por palavra e exportação. O trabalho com o vídeo roda no computador do usuário. Uma alternativa ao OpusClip e ao Klap sem assinatura, sem conta e sem marca d'água.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Edição de vídeo",
+      "operatingSystem": "Windows 10, Windows 11, macOS com Apple Silicon",
+      "softwareVersion": "0.1.0",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "downloadUrl": "https://github.com/leonardorib/veroclip/releases",
+      "image": "https://veroclip.com/og-pt-br.png",
+      "inLanguage": ["pt-BR", "en"],
+      "featureList": [
+        "Encontra os melhores cortes de um vídeo longo com o modelo de IA que você escolher: OpenAI, Anthropic, Google, OpenRouter, qualquer endpoint compatível com a OpenAI ou um modelo local pelo Ollama",
+        "Transcrição em 25 idiomas europeus, no computador (NVIDIA Parakeet) ou na nuvem com a sua própria chave da Groq",
+        "Reenquadra vídeo 16:9 para 9:16 a partir das trocas de câmera e da posição dos rostos: layouts único, dividido ou inteiro",
+        "Legendas animadas palavra por palavra, com cinco modelos e fontes incluídas",
+        "Editor: aparar clicando nas frases da transcrição, mudar o enquadramento por trecho, trocar o estilo das legendas, desfazer e refazer",
+        "Exporta MP4 em 9:16, 1:1 ou 4:5 com codificadores de vídeo de hardware",
+        "Importa arquivos de vídeo ou links",
+        "Sem conta, sem servidor, sem marca d'água, sem limite de uso"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://veroclip.com/pt-br/#faq",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        { "@type": "Question", "name": "O VeroClip é gratuito mesmo?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O app é gratuito e de código aberto, sob a AGPL-3.0, sem plano pago, período de teste, marca d'água ou limite de uso. As duas etapas de IA usam as suas próprias chaves de API, então os seus provedores cobram direto de você: cerca de 10 centavos de dólar por hora de vídeo com a configuração recomendada. Você também pode rodar as duas etapas no seu computador, de graça." } },
+        { "@type": "Question", "name": "O VeroClip é uma alternativa gratuita ao Opus Clip?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O VeroClip faz o mesmo trabalho principal do OpusClip e do Klap: encontra cortes num vídeo longo, reenquadra para o vertical e coloca legendas animadas. A diferença é onde ele roda. O VeroClip é um app de desktop, então o seu vídeo fica no seu computador, não há conta e você escolhe o modelo de IA. Ele não publica nas redes sociais por você, e não há versão web." } },
+        { "@type": "Question", "name": "Do que eu preciso para rodar o VeroClip?", "acceptedAnswer": { "@type": "Answer", "text": "Um Mac com Apple Silicon (M1 ou mais novo) ou um PC de 64 bits com Windows 10 ou 11. O VeroClip foi feito para rodar num notebook intermediário com 8 GB de RAM. Na primeira vez, ele baixa os modelos de fala, cerca de 670 MB. Ainda não há versão para Macs com Intel." } },
+        { "@type": "Question", "name": "Preciso de uma chave de API?", "acceptedAnswer": { "@type": "Answer", "text": "Para os melhores cortes, sim: uma chave da OpenAI, Anthropic, Google ou OpenRouter para encontrar os cortes e, se quiser, uma chave da Groq para transcrever rápido (o plano gratuito da Groq não pede cartão). Sem nenhuma chave, o VeroClip transcreve no seu computador e encontra os cortes com um modelo local pelo Ollama. Fica grátis e privado, mas mais lento, e os cortes saem piores." } },
+        { "@type": "Question", "name": "Quanto custam as etapas de IA?", "acceptedAnswer": { "@type": "Answer", "text": "Cerca de US$ 0,09 a US$ 0,13 por hora de vídeo com a configuração recomendada: a Groq para a transcrição e o gpt-6.1-sol da OpenAI para encontrar os cortes. Vinte horas de vídeo por mês saem por cerca de US$ 2,60. Transcrever no seu computador e encontrar os cortes com o Claude Haiku 5.5 custa menos de um centavo de dólar por hora, e um modelo local pelo Ollama não custa nada." } },
+        { "@type": "Question", "name": "O meu vídeo é enviado para algum lugar?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Reenquadramento, legendas e exportação rodam no seu computador. A busca de cortes envia só o texto da transcrição para o provedor de IA que você escolher. A transcrição na nuvem, se você ativar, envia só o áudio para a Groq." } },
+        { "@type": "Question", "name": "Quais idiomas ele aceita?", "acceptedAnswer": { "@type": "Answer", "text": "A transcrição funciona em 25 idiomas europeus, entre eles português, inglês, espanhol, francês, alemão e italiano. O app em si está em português do Brasil e em inglês." } },
+        { "@type": "Question", "name": "Por que o meu computador avisa quando abro o VeroClip?", "acceptedAnswer": { "@type": "Answer", "text": "As versões 0.1 ainda não são assinadas. No macOS, abra o DMG, arraste o VeroClip para Aplicativos e abra o app. Quando o macOS disser que não conseguiu verificar o app, feche o aviso, abra Ajustes do Sistema, depois Privacidade e Segurança, clique em Abrir Mesmo Assim ao lado da mensagem sobre o VeroClip e confirme. No Windows, se aparecer \"O Windows protegeu o computador\", clique em Mais informações e depois em Executar assim mesmo. Cada versão traz o arquivo SHA256SUMS.txt, com o checksum SHA-256 de cada arquivo." } },
+        { "@type": "Question", "name": "Funciona offline?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, depois que os modelos de fala estiverem baixados: transcreva no seu computador e encontre os cortes com um modelo local pelo Ollama. Só a importação por link, a transcrição na nuvem e os modelos de IA na nuvem precisam de internet." } },
+        { "@type": "Question", "name": "O que ele não faz?", "acceptedAnswer": { "@type": "Answer", "text": "Ele não publica no TikTok, Instagram ou YouTube por você, não adiciona B-roll e não sincroniza projetos entre computadores. Não há versão web nem versão para Macs com Intel, e por enquanto a transcrição cobre 25 idiomas europeus." } },
+        { "@type": "Question", "name": "Posso ler o código ou contribuir?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O código está no GitHub, sob a AGPL-3.0. Relatos de problemas, ideias e pull requests são bem-vindos, em português ou inglês." } }
+      ]
+    }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js');if(/Win/.test(navigator.userAgentData?.platform||navigator.platform))document.documentElement.dataset.os='win'</script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="top wrap">
+  <a class="brand" href="./" aria-label="VeroClip, página inicial">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--brand)"/><rect x="5" y="10.5" width="22" height="11" rx="2.2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8"/><rect x="14.5" y="6" width="7.5" height="20" rx="2" fill="#fff"/></svg>
+    <span>VeroClip</span>
+  </a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#how">Como funciona</a>
+    <a href="#editor">Editor</a>
+    <a href="#compare">Comparação</a>
+    <a href="#privacy">Privacidade</a>
+    <a href="#faq">Perguntas</a>
+  </nav>
+  <div class="top-end">
+    <details class="lang">
+      <summary class="lang-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3"/></svg><span class="sr">Idioma: </span><span class="lang-name">Português</span><span class="lang-code" aria-hidden="true">PT</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+      <ul class="lang-list">
+        <li><a href="../" hreflang="en" lang="en">English</a></li>
+        <li><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <a class="gh" href="https://github.com/leonardorib/veroclip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span class="gh-label">GitHub</span></a>
+    <a class="btn btn-small top-dl" href="#download">Baixar</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="display">Cortes curtos de vídeos longos, feitos no <mark>seu próprio computador</mark>.</h1>
+    <div class="hero-row">
+      <p class="lead">O VeroClip é uma alternativa gratuita e de código aberto ao OpusClip. Ele encontra os melhores momentos de um podcast, entrevista ou palestra, reenquadra para o vertical em torno das pessoas na tela e coloca legendas palavra por palavra. Sem assinatura, sem marca d'água, sem upload.</p>
+      <div class="get" id="download">
+        <div class="dl">
+          <a class="btn dl-mac" href="https://github.com/leonardorib/veroclip/releases/download/v0.1.0/VeroClip-0.1.0-mac-arm64.dmg">
+            Baixar para macOS <small>Apple Silicon · .dmg</small>
+          </a>
+          <a class="btn btn-ghost dl-win" href="https://github.com/leonardorib/veroclip/releases/download/v0.1.0/VeroClip-0.1.0-win-x64-setup.exe">
+            Baixar para Windows <small>10 e 11, 64 bits · .exe</small>
+          </a>
+        </div>
+        <p class="fine">A versão 0.1.0 é uma prévia. Os instaladores ainda não são assinados, então o sistema pede uma confirmação na primeira vez: <a href="#unsigned">veja como</a>. <a href="https://github.com/leonardorib/veroclip">Código-fonte no GitHub</a>.</p>
+      </div>
+    </div>
+
+    <figure class="demo" data-shot="a" data-template="karaoke" aria-labelledby="demo-caption">
+      <div class="frame wide">
+        <div class="src"><img src="../img/scene.svg" alt="" width="1600" height="900"></div>
+        <svg class="crop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g data-for="a"><path class="dim" d="M0 0H100V100H0ZM17.51 0.6V99.4H49.15V0.6Z"/><rect class="win" x="17.51" y="0.6" width="31.64" height="98.8"/><path class="corner" d="M17.51 4.51V0.6H19.71M46.95 0.6H49.15V4.51M49.15 95.49V99.4H46.95M19.71 99.4H17.51V95.49"/></g>
+          <g data-for="b"><path class="dim" d="M0 0H100V100H0ZM50.85 0.6V99.4H82.49V0.6Z"/><rect class="win" x="50.85" y="0.6" width="31.64" height="98.8"/><path class="corner" d="M50.85 4.51V0.6H53.05M80.29 0.6H82.49V4.51M82.49 95.49V99.4H80.29M53.05 99.4H50.85V95.49"/></g>
+          <g data-for="wide"><path class="dim" d="M0 0H100V100H0ZM13.75 13.33V64.69H46.25V13.33ZM53.75 13.33V64.69H86.25V13.33Z"/><rect class="win" x="13.75" y="13.33" width="32.5" height="51.36"/><rect class="win" x="53.75" y="13.33" width="32.5" height="51.36"/><path class="corner" d="M13.75 17.24V13.33H15.95M44.05 13.33H46.25V17.24M46.25 60.78V64.69H44.05M15.95 64.69H13.75V60.78M53.75 17.24V13.33H55.95M84.05 13.33H86.25V17.24M86.25 60.78V64.69H84.05M55.95 64.69H53.75V60.78"/></g>
+        </svg>
+        <span class="chip chip-cam" aria-hidden="true"><span data-for="a">Câmera 1 · close</span><span data-for="b">Câmera 2 · close</span><span data-for="wide">Câmera 3 · plano aberto</span></span>
+        <span class="chip chip-tc" aria-hidden="true">00:41:12:08</span>
+        <span class="chip chip-layout" aria-hidden="true"><span data-for="a">9:16 · Único</span><span data-for="b">9:16 · Único</span><span data-for="wide">9:16 · Dividido</span></span>
+      </div>
+      <div class="frame tall">
+        <div class="pane full"><img src="../img/scene.svg" alt="" width="1600" height="900"></div>
+        <div class="pane upper"><img src="../img/scene.svg" alt="" width="1600" height="900"></div>
+        <div class="pane lower"><img src="../img/scene.svg" alt="" width="1600" height="900"></div>
+        <p class="cap" aria-hidden="true"><span class="line"><span class="w">A</span> <span class="w">maioria</span> <span class="w">desiste</span> <span class="w">logo</span> <span class="w">antes</span></span></p>
+        <span class="chip chip-rank" aria-hidden="true">#1 · 94/100</span>
+        <span class="bar" aria-hidden="true"></span>
+      </div>
+      <figcaption id="demo-caption">O mesmo momento, antes e depois. Cada troca de câmera no vídeo original ganha o seu próprio layout no corte: um enquadramento único para o close, a tela dividida para o plano aberto. As legendas acompanham cada palavra.</figcaption>
+      <script type="application/json" class="demo-data">[{"shot":"a","text":"A maioria desiste logo antes de ficar bom."},{"shot":"b","text":"E como você sabe quando é isso?"},{"shot":"wide","text":"Não sabe. O segredo é esse."}]</script>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="how" aria-labelledby="how-title">
+    <p class="kicker">Como funciona</p>
+    <h2 id="how-title" class="display">De um episódio longo a uma pasta de cortes</h2>
+    <ol class="steps">
+      <li>
+        <h3>Importar</h3>
+        <p>Arraste um arquivo de vídeo ou cole um link. Escolha o idioma do vídeo e, se ele for longo, processe só uma parte.</p>
+      </li>
+      <li>
+        <h3>Transcrever</h3>
+        <p>Com o tempo de cada palavra, em 25 idiomas europeus. Com a sua chave da Groq, leva cerca de um minuto por hora de vídeo em qualquer computador. Sem ela, roda no seu computador: 2 a 3 minutos por hora num notebook com Apple M5, mais em máquinas mais antigas.</p>
+      </li>
+      <li>
+        <h3>Encontrar cortes</h3>
+        <p>Um modelo de linguagem lê a transcrição e escolhe os momentos que se sustentam sozinhos, cada um com uma nota e o motivo em uma linha. Use OpenAI, Anthropic, Google ou OpenRouter com a sua chave, ou um modelo local pelo Ollama.</p>
+      </li>
+      <li>
+        <h3>Reenquadrar</h3>
+        <p>O VeroClip encontra as trocas de câmera e os rostos em cada plano e escolhe um layout: uma pessoa, duas pessoas no mesmo enquadramento, tela dividida ou o quadro inteiro sobre uma cópia desfocada.</p>
+      </li>
+      <li>
+        <h3>Exportar</h3>
+        <p>Arquivos MP4 em 9:16, 1:1 ou 4:5, gerados pelo codificador de vídeo de hardware do seu computador. Um corte por vez, ou todos de uma vez.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="editor" aria-labelledby="editor-title">
+    <p class="kicker">O editor</p>
+    <h2 id="editor-title" class="display">Ajuste o que não gostar</h2>
+    <p class="intro">Os cortes saem com enquadramento e legendas prontos. Quando algum precisa de ajuste, o editor resolve em poucos cliques, e tudo pode ser desfeito.</p>
+
+    <div class="feature">
+      <div class="feature-text">
+        <h3>Enquadramento que segue a câmera</h3>
+        <p>Cada plano ganha o seu próprio layout. Um close vira um enquadramento único, um plano aberto com duas pessoas vira tela dividida, e um plano em que nenhum recorte funciona, como um slide, aparece inteiro sobre uma cópia desfocada. Arraste o recorte, dê zoom ou mude o layout de qualquer trecho.</p>
+      </div>
+      <ul class="layouts">
+        <li><figure class="layout">
+          <div class="frame tall" data-shot="a"><div class="pane full"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div></div>
+          <figcaption><b>Único</b> Uma pessoa, recortada de um close.</figcaption>
+        </figure></li>
+        <li><figure class="layout">
+          <div class="frame tall" data-shot="wide"><div class="pane upper"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div><div class="pane lower"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div></div>
+          <figcaption><b>Dividido</b> Duas pessoas de um plano aberto, uma em cima da outra.</figcaption>
+        </figure></li>
+        <li><figure class="layout">
+          <div class="frame tall" data-shot="fit"><div class="pane blur"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div><div class="pane fit"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div></div>
+          <figcaption><b>Inteiro</b> O quadro todo, sobre uma cópia desfocada dele mesmo.</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <h3>Legendas no tempo de cada palavra</h3>
+        <p>Cinco estilos para começar. Mude a fonte, o tamanho, as cores e a posição, arraste as legendas para onde quiser e aplique um estilo a todos os cortes. As fontes vêm com o app, então as legendas ficam iguais em qualquer computador.</p>
+      </div>
+      <div class="styles" data-template="karaoke" data-shot="a">
+        <div class="frame tall">
+          <div class="pane full"><img src="../img/scene.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <p class="cap" aria-hidden="true"><span class="line"><span class="w">A</span> <span class="w">maioria</span> <span class="w on">desiste</span> <span class="w">logo</span> <span class="w">antes</span></span></p>
+        </div>
+        <fieldset class="style-picker"><legend class="sr">Estilo da legenda</legend>
+          <button type="button" data-pick="karaoke" aria-pressed="true">Karaokê</button>
+          <button type="button" data-pick="pop" aria-pressed="false">Destaque</button>
+          <button type="button" data-pick="one-word" aria-pressed="false">Uma palavra</button>
+          <button type="button" data-pick="boxed" aria-pressed="false">Caixa</button>
+          <button type="button" data-pick="clean" aria-pressed="false">Limpo</button>
+        </fieldset>
+        <script type="application/json" class="demo-data">[{"shot":"a","text":"A maioria desiste logo antes de ficar bom."}]</script>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <h3>Apare pela transcrição</h3>
+        <p>A transcrição do corte fica ao lado do vídeo. Clique numa frase para tirá-la e clique de novo para trazê-la de volta. Adicione as frases de antes ou de depois para deixar o corte mais longo. Experimente aqui.</p>
+      </div>
+      <div class="trim" data-trim>
+        <div class="trim-head"><span>Aparar</span><span class="trim-len" data-len aria-live="polite">0:11</span></div>
+        <ol class="trim-list">
+          <li><button type="button" class="s" data-dur="2.6" aria-pressed="false">Testamos uma dúzia de coisas naquele ano.</button></li>
+          <li><button type="button" class="s" data-dur="3.1" aria-pressed="true">A maioria desiste logo antes de ficar bom.</button></li>
+          <li><button type="button" class="s" data-dur="2.2" aria-pressed="true">E como você sabe quando é isso?</button></li>
+          <li><button type="button" class="s" data-dur="2.9" aria-pressed="false">Desculpa, um segundo, o microfone escorregou.</button></li>
+          <li><button type="button" class="s" data-dur="2.4" aria-pressed="true">Não sabe. O segredo é esse.</button></li>
+          <li><button type="button" class="s" data-dur="3.3" aria-pressed="true">Você continua até a coisa virar.</button></li>
+          <li><button type="button" class="s" data-dur="2.0" aria-pressed="false">Enfim, voltando à lista.</button></li>
+        </ol>
+        <p class="trim-note">As frases destacadas estão no corte. Uma frase tirada do meio vira um corte seco.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="compare" aria-labelledby="compare-title">
+    <p class="kicker">Comparação</p>
+    <h2 id="compare-title" class="display">Uma alternativa gratuita ao OpusClip e ao Klap</h2>
+    <p class="intro">OpusClip e Klap rodam na nuvem: você envia o seu vídeo e paga um plano mensal. O VeroClip faz o trabalho com o vídeo no seu próprio computador, então o app é gratuito e não há nada para enviar. Você paga só pela IA, com as suas próprias chaves, e isso fica em centavos.</p>
+
+    <div class="table-scroll">
+      <table class="compare">
+        <caption id="compare-caption">VeroClip, OpusClip e Klap comparados. Preços verificados em 05/12/2026.</caption>
+        <thead>
+          <tr><td></td><th scope="col" class="us">VeroClip</th><th scope="col">OpusClip</th><th scope="col">Klap</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Preço</th><td class="us" data-label="VeroClip">App grátis. A IA custa centavos, cobrados na sua própria conta</td><td data-label="OpusClip">Starter US$ 15/mês, Pro US$ 29/mês</td><td data-label="Klap">Basic US$ 29/mês, Pro US$ 79, Pro+ US$ 189</td></tr>
+          <tr><th scope="row">Sem pagar</th><td class="us" data-label="VeroClip">Tudo, com IA local</td><td data-label="OpusClip">Um plano gratuito com marca d'água; os cortes são apagados depois de 3 dias</td><td data-label="Klap">Um teste com 1 vídeo; baixar exige um plano pago</td></tr>
+          <tr><th scope="row">Limites</th><td class="us" data-label="VeroClip">Nenhum</td><td data-label="OpusClip">Minutos de vídeo por mês</td><td data-label="Klap">Cortes por mês, vídeos de até 3 horas</td></tr>
+          <tr><th scope="row">Seu vídeo</th><td class="us" data-label="VeroClip">Nunca sai do seu computador</td><td data-label="OpusClip">Enviado aos servidores deles</td><td data-label="Klap">Enviado aos servidores deles</td></tr>
+          <tr><th scope="row">Conta</th><td class="us" data-label="VeroClip">Nenhuma</td><td data-label="OpusClip">Obrigatória</td><td data-label="Klap">Obrigatória</td></tr>
+          <tr><th scope="row">Modelo de IA</th><td class="us" data-label="VeroClip">Você escolhe: OpenAI, Anthropic, Google, OpenRouter ou um modelo local</td><td data-label="OpusClip">O deles</td><td data-label="Klap">O deles</td></tr>
+          <tr><th scope="row">Funciona offline</th><td class="us" data-label="VeroClip">Sim, com um modelo local</td><td data-label="OpusClip">Não</td><td data-label="Klap">Não</td></tr>
+          <tr><th scope="row">Código-fonte</th><td class="us" data-label="VeroClip">Aberto (AGPL-3.0)</td><td data-label="OpusClip">Fechado</td><td data-label="Klap">Fechado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cost" data-cost data-year="Um ano com {h} horas por mês: OpusClip {opus}, Klap {klap}, VeroClip cerca de {vero}.">
+      <div class="cost-head">
+        <h3 id="cost-title">Quanto custa um mês de cortes</h3>
+        <fieldset class="hours"><legend class="sr">Horas de vídeo por mês</legend>
+          <button type="button" data-h="2" aria-pressed="false">2 h</button>
+          <button type="button" data-h="5" aria-pressed="false">5 h</button>
+          <button type="button" data-h="10" aria-pressed="false">10 h</button>
+          <button type="button" data-h="20" aria-pressed="true">20 h</button>
+          <button type="button" data-h="40" aria-pressed="false">40 h</button>
+        </fieldset>
+      </div>
+      <ul class="bars" aria-labelledby="cost-title">
+        <li style="--w: 100%"><span class="who">OpusClip <small data-note="opus">Pro, 4 pacotes</small></span><span class="track"><i></i></span><b data-v="opus">US$ 116</b></li>
+        <li style="--w: 68.1%"><span class="who">Klap <small data-note="klap">Pro</small></span><span class="track"><i></i></span><b data-v="klap">US$ 79</b></li>
+        <li class="us" style="--w: 2.24%"><span class="who">VeroClip <small>configuração recomendada</small></span><span class="track"><i></i></span><b data-v="vero">US$ 2,60</b></li>
+        <li class="us" style="--w: 0%"><span class="who">VeroClip <small>tudo no seu computador</small></span><span class="track"><i></i></span><b data-v="local">US$ 0</b></li>
+      </ul>
+      <p class="year" data-year-out>Um ano com 20 horas por mês: OpusClip US$ 1.392, Klap US$ 948, VeroClip cerca de US$ 31.</p>
+
+      <details class="more">
+        <summary>Todas as linhas e como calculamos</summary>
+        <div class="table-scroll">
+          <table class="costs" aria-label="Custo mensal por horas de vídeo">
+            <thead><tr><th scope="col">Vídeo por mês</th><th scope="col">VeroClip, configuração recomendada</th><th scope="col">VeroClip, tudo no seu computador</th><th scope="col">OpusClip</th><th scope="col">Klap</th></tr></thead>
+            <tbody>
+              <tr data-h="2" data-vero="0.26" data-local="0" data-opus="15" data-klap="29"><th scope="row">2 horas</th><td>US$ 0,26</td><td>US$ 0</td><td>US$ 15 <small>Starter</small></td><td>US$ 29 <small>Basic</small></td></tr>
+              <tr data-h="5" data-vero="0.65" data-local="0" data-opus="29" data-klap="29"><th scope="row">5 horas</th><td>US$ 0,65</td><td>US$ 0</td><td>US$ 29 <small>Pro</small></td><td>US$ 29 <small>Basic</small></td></tr>
+              <tr data-h="10" data-vero="1.30" data-local="0" data-opus="58" data-klap="29"><th scope="row">10 horas</th><td>US$ 1,30</td><td>US$ 0</td><td>US$ 58 <small>Pro, 2 pacotes</small></td><td>US$ 29 <small>Basic</small></td></tr>
+              <tr data-h="20" data-vero="2.60" data-local="0" data-opus="116" data-klap="79"><th scope="row">20 horas</th><td>US$ 2,60</td><td>US$ 0</td><td>US$ 116 <small>Pro, 4 pacotes</small></td><td>US$ 79 <small>Pro</small></td></tr>
+              <tr data-h="40" data-vero="5.20" data-local="0" data-opus="232" data-klap="189"><th scope="row">40 horas</th><td>US$ 5,20</td><td>US$ 0</td><td>US$ 232 <small>Pro, 8 pacotes</small></td><td>US$ 189 <small>Pro+</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notes">
+          <p>A configuração recomendada do <b>VeroClip</b> usa o plano pago da Groq para a transcrição e o gpt-6.1-sol da OpenAI para encontrar os cortes, cerca de US$ 0,13 por hora de vídeo; no plano gratuito da Groq, a transcrição não custa nada, dentro dos limites dele. São estimativas: a contagem de tokens foi medida no nosso conjunto de teste de qualidade dos cortes (16 vídeos, cerca de 20 horas), cerca de 28.000 tokens de entrada e 3.400 de saída por hora de vídeo, com os preços de tabela de cada provedor em novembro de 2026 (gpt-6.1-sol US$ 2 / US$ 10 por milhão de tokens de entrada / saída, Groq US$ 0,04 por hora de áudio). A configuração mais cara, o Claude Opus 5.5 com o plano pago da Groq, fica em cerca de US$ 0,22 por hora.</p>
+          <p>Os números do <b>OpusClip</b> usam os preços mensais (<a href="https://www.opus.pro/pricing">opus.pro/pricing</a>: Starter US$ 15, Pro US$ 29) e a central de ajuda (<a href="https://help.opus.pro/docs/article/how-are-credits-consumed">como os créditos são consumidos</a>, em inglês): 1 crédito por minuto do vídeo original; o Starter inclui 150 créditos por mês e o Pro, 300 por pacote. Cada linha usa a opção mais barata, supondo que cada pacote Pro extra custe o preço do Pro. Ficaram de fora: o plano Max, os créditos avulsos e o plano anual.</p>
+          <p>Os números do <b>Klap</b> usam os preços mensais (<a href="https://klap.app/pricing">klap.app/pricing</a>): Basic US$ 29 por 100 cortes por mês, Pro US$ 79 por 300 e Pro+ US$ 189 por 1.000, ou metade disso no plano anual. O Klap conta cortes, não horas, então a tabela supõe 10 cortes por hora de vídeo; a busca de cortes do VeroClip encontrou em média cerca de 13 no nosso conjunto de teste.</p>
+          <p>Verificado em 05/12/2026. Os preços mudam; o <a href="https://github.com/leonardorib/veroclip/blob/main/README.pt-BR.md#quanto-voc%C3%AA-paga">README</a> tem os números mais recentes.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" id="privacy" aria-labelledby="privacy-title">
+    <p class="kicker">Privacidade</p>
+    <h2 id="privacy-title" class="display">O que sai do seu computador</h2>
+    <p class="intro">Não há conta do VeroClip, servidor do VeroClip nem análise de uso. Isto é tudo o que pode sair do seu computador, e quando.</p>
+    <dl class="ledger">
+      <div><dt>O seu vídeo</dt><dd><span class="tag tag-stays">Nunca</span><p>Reenquadramento, legendas e exportação rodam no seu computador.</p></dd></div>
+      <div><dt>O áudio</dt><dd><span class="tag tag-sent">Só com a Groq</span><p>Enviado à Groq com a sua chave, se você escolher a transcrição na nuvem. Fica desligado até você adicionar uma chave.</p></dd></div>
+      <div><dt>A transcrição</dt><dd><span class="tag tag-sent">Para a IA que você escolher</span><p>Enviada ao seu provedor de IA, com a sua chave, para encontrar os cortes. Com o Ollama, fica no seu computador.</p></dd></div>
+      <div><dt>As suas chaves de API</dt><dd><span class="tag tag-stays">Nunca</span><p>Guardadas no seu computador: criptografadas pelo Windows ou, no macOS, num arquivo que só a sua conta de usuário consegue ler.</p></dd></div>
+      <div><dt>Os logs</dt><dd><span class="tag tag-stays">Só se você enviar</span><p>Ficam no seu computador, sem o seu nome de usuário, nomes de arquivos, transcrições ou chaves. Você pode exportá-los para anexar a um relato de problema.</p></dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-title">
+    <p class="kicker">Perguntas</p>
+    <h2 id="faq-title" class="display">Perguntas frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary><h3>O VeroClip é gratuito mesmo?</h3></summary>
+        <p>Sim. O app é gratuito e de código aberto, sob a AGPL-3.0, sem plano pago, período de teste, marca d'água ou limite de uso. As duas etapas de IA usam as suas próprias chaves de API, então os seus provedores cobram direto de você: cerca de 10 centavos de dólar por hora de vídeo com a configuração recomendada. Você também pode rodar as duas etapas no seu computador, de graça.</p>
+      </details>
+      <details>
+        <summary><h3>O VeroClip é uma alternativa gratuita ao Opus Clip?</h3></summary>
+        <p>Sim. O VeroClip faz o mesmo trabalho principal do OpusClip e do Klap: encontra cortes num vídeo longo, reenquadra para o vertical e coloca legendas animadas. A diferença é onde ele roda. O VeroClip é um app de desktop, então o seu vídeo fica no seu computador, não há conta e você escolhe o modelo de IA. Ele não publica nas redes sociais por você, e não há versão web.</p>
+      </details>
+      <details>
+        <summary><h3>Do que eu preciso para rodar o VeroClip?</h3></summary>
+        <p>Um Mac com Apple Silicon (M1 ou mais novo) ou um PC de 64 bits com Windows 10 ou 11. O VeroClip foi feito para rodar num notebook intermediário com 8 GB de RAM. Na primeira vez, ele baixa os modelos de fala, cerca de 670 MB. Ainda não há versão para Macs com Intel.</p>
+      </details>
+      <details>
+        <summary><h3>Preciso de uma chave de API?</h3></summary>
+        <p>Para os melhores cortes, sim: uma chave da OpenAI, Anthropic, Google ou OpenRouter para encontrar os cortes e, se quiser, uma chave da Groq para transcrever rápido (o plano gratuito da Groq não pede cartão). Sem nenhuma chave, o VeroClip transcreve no seu computador e encontra os cortes com um modelo local pelo Ollama. Fica grátis e privado, mas mais lento, e os cortes saem piores.</p>
+      </details>
+      <details>
+        <summary><h3>Quanto custam as etapas de IA?</h3></summary>
+        <p>Cerca de US$ 0,09 a US$ 0,13 por hora de vídeo com a configuração recomendada: a Groq para a transcrição e o gpt-6.1-sol da OpenAI para encontrar os cortes. Vinte horas de vídeo por mês saem por cerca de US$ 2,60. Transcrever no seu computador e encontrar os cortes com o Claude Haiku 5.5 custa menos de um centavo de dólar por hora, e um modelo local pelo Ollama não custa nada.</p>
+      </details>
+      <details>
+        <summary><h3>O meu vídeo é enviado para algum lugar?</h3></summary>
+        <p>Não. Reenquadramento, legendas e exportação rodam no seu computador. A busca de cortes envia só o texto da transcrição para o provedor de IA que você escolher. A transcrição na nuvem, se você ativar, envia só o áudio para a Groq.</p>
+      </details>
+      <details>
+        <summary><h3>Quais idiomas ele aceita?</h3></summary>
+        <p>A transcrição funciona em 25 idiomas europeus, entre eles português, inglês, espanhol, francês, alemão e italiano. O app em si está em português do Brasil e em inglês.</p>
+      </details>
+      <details id="unsigned">
+        <summary><h3>Por que o meu computador avisa quando abro o VeroClip?</h3></summary>
+        <p>As versões 0.1 ainda não são assinadas. No macOS, abra o DMG, arraste o VeroClip para Aplicativos e abra o app. Quando o macOS disser que não conseguiu verificar o app, feche o aviso, abra Ajustes do Sistema, depois Privacidade e Segurança, clique em Abrir Mesmo Assim ao lado da mensagem sobre o VeroClip e confirme. No Windows, se aparecer "O Windows protegeu o computador", clique em Mais informações e depois em Executar assim mesmo. Cada versão traz o arquivo SHA256SUMS.txt, com o checksum SHA-256 de cada arquivo.</p>
+      </details>
+      <details>
+        <summary><h3>Funciona offline?</h3></summary>
+        <p>Sim, depois que os modelos de fala estiverem baixados: transcreva no seu computador e encontre os cortes com um modelo local pelo Ollama. Só a importação por link, a transcrição na nuvem e os modelos de IA na nuvem precisam de internet.</p>
+      </details>
+      <details>
+        <summary><h3>O que ele não faz?</h3></summary>
+        <p>Ele não publica no TikTok, Instagram ou YouTube por você, não adiciona B-roll e não sincroniza projetos entre computadores. Não há versão web nem versão para Macs com Intel, e por enquanto a transcrição cobre 25 idiomas europeus.</p>
+      </details>
+      <details>
+        <summary><h3>Posso ler o código ou contribuir?</h3></summary>
+        <p>Sim. O código está no GitHub, sob a AGPL-3.0. Relatos de problemas, ideias e pull requests são bem-vindos, em português ou inglês.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="end wrap" aria-labelledby="end-title">
+    <div class="end-text">
+      <h2 id="end-title" class="display">Experimente com um vídeo de <span class="nowrap">20 minutos</span></h2>
+      <p>Escolha algo curto na primeira vez, para ver o fluxo inteiro antes de entregar um episódio de três horas.</p>
+      <div class="dl">
+        <a class="btn dl-mac" href="https://github.com/leonardorib/veroclip/releases/download/v0.1.0/VeroClip-0.1.0-mac-arm64.dmg">Baixar para macOS <small>Apple Silicon · .dmg</small></a>
+        <a class="btn btn-ghost dl-win" href="https://github.com/leonardorib/veroclip/releases/download/v0.1.0/VeroClip-0.1.0-win-x64-setup.exe">Baixar para Windows <small>10 e 11, 64 bits · .exe</small></a>
+      </div>
+      <p class="fine"><a href="https://github.com/leonardorib/veroclip/releases">Todas as versões e checksums</a></p>
+    </div>
+    <svg class="end-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--brand)"/><rect x="5" y="10.5" width="22" height="11" rx="2.2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8"/><rect x="14.5" y="6" width="7.5" height="20" rx="2" fill="#fff"/></svg>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-row">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--brand)"/><rect x="5" y="10.5" width="22" height="11" rx="2.2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8"/><rect x="14.5" y="6" width="7.5" height="20" rx="2" fill="#fff"/></svg>
+      <span>VeroClip</span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="https://github.com/leonardorib/veroclip">Código-fonte</a></li>
+      <li><a href="https://github.com/leonardorib/veroclip/releases">Versões</a></li>
+      <li><a href="https://github.com/leonardorib/veroclip/issues">Relatar um problema</a></li>
+      <li><a href="https://github.com/leonardorib/veroclip/blob/main/SECURITY.md">Segurança</a></li>
+      <li><a href="../" hreflang="en" lang="en">English</a></li>
+    </ul>
+  </div>
+  <p>O VeroClip é software livre sob a <a href="https://github.com/leonardorib/veroclip/blob/main/LICENSE">GNU AGPL-3.0</a>. © 2026 os colaboradores do VeroClip.</p>
+  <p>OpusClip e Klap são marcas de seus respectivos donos. Os preços deles foram verificados em 05/12/2026 e podem ter mudado.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+// The website on Cloudflare (D-038): a Worker with static assets only, no code of its own.
+// .github/workflows/website.yml deploys it with `wrangler deploy` after the site's tests pass.
+{
+  "name": "veroclip-website",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Served only at veroclip.com: no workers.dev copy for search engines to find.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "veroclip.com", "custom_domain": true }]
+}

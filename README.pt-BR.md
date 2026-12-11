@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://veroclip.com/pt-br/"><strong>veroclip.com</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-2ea44f" alt="Preço: grátis">
   <img src="https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-blue" alt="Licença: AGPL-3.0">
   <img src="https://img.shields.io/badge/plataformas-Windows%20%7C%20macOS-555" alt="Plataformas: Windows e macOS">
@@ -152,6 +156,7 @@ Outros comandos:
 | Caminho | O que é |
 |---|---|
 | `apps/desktop` | O app Electron: processo principal (pipeline, armazenamento, ffmpeg, transcrição), ponte de preload, interface em React |
+| `apps/website` | O site, [veroclip.com](https://veroclip.com/pt-br/): HTML e CSS simples, em inglês e português |
 | `packages/core` | Tipos compartilhados e lógica pura: mapeamento de tempo, cálculo do enquadramento, o planejador de layouts |
 | `packages/clip-finder` | O prompt da busca de cortes, o pós-processamento, os presets de modelos e a avaliação de qualidade |
 | `packages/captions` | Os modelos de legenda, o gerador de legendas ASS e as fontes incluídas |
